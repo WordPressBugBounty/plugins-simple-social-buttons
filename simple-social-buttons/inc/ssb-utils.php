@@ -1023,6 +1023,31 @@ function ssb_get_internal_share_trackable_networks() {
 }
 
 /**
+ * Networks whose share button opens the device's native share sheet on touch devices.
+ *
+ * On phones and tablets the native share sheet lets the visitor pick the network's app
+ * (e.g. the LinkedIn app), which a web share URL cannot open directly. Desktop and
+ * browsers without the Web Share API keep the regular share popup.
+ *
+ * Return an empty array from the filter to disable it:
+ * add_filter( 'ssb_native_share_networks', '__return_empty_array' );
+ *
+ * @since 7.3.0
+ * @return array Network keys, e.g. array( 'linkedin' ).
+ */
+function ssb_get_native_share_networks() {
+	/**
+	 * Filter the networks that use the native share sheet on touch devices.
+	 *
+	 * @since 7.3.0
+	 * @param array $networks Network keys.
+	 */
+	$networks = (array) apply_filters( 'ssb_native_share_networks', array( 'linkedin' ) );
+
+	return array_values( array_filter( array_map( 'sanitize_key', $networks ) ) );
+}
+
+/**
  * Return internal share queue from option.
  *
  * @return array

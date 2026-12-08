@@ -768,8 +768,13 @@ if ( ! class_exists( 'Ssb_Settings_Structure' ) ) :
 				</div>
 				<div class="ssb-notifications-actions">
 
+			<?php
+			$ssb_upgrade_url = class_exists( 'Simple_Social_Buttons_Pro' )
+				? 'https://simplesocialbuttons.com/contact/?utm_source=simple-social-buttons-pro&utm_medium=top-banner&utm_campaign=customer-support&utm_content=Support+CTA'
+				: 'https://simplesocialbuttons.com/pricing/?utm_source=simple-social-buttons-lite&utm_medium=top-banner&utm_campaign=pro-upgrade';
+			?>
 	<a
-		href="<?php echo esc_url( class_exists( 'Simple_Social_Buttons_Pro' ) ? 'https://simplesocialbuttons.com/contact/' : 'https://simplesocialbuttons.com/pricing/' ); ?>"
+		href="<?php echo esc_url( $ssb_upgrade_url ); ?>"
 		target="_blank"
 		rel="noopener noreferrer"
 		class="ssb-update-button"
@@ -814,7 +819,13 @@ if ( ! class_exists( 'Ssb_Settings_Structure' ) ) :
 	</a>
 
 	<a
-		href="https://simplesocialbuttons.com/documentation/"
+		href="<?php
+		echo esc_url(
+			class_exists( 'Simple_Social_Buttons_Pro' )
+				? 'https://simplesocialbuttons.com/documentation/?utm_source=simple-social-buttons-pro&utm_medium=top-banner&utm_campaign=user-guide&utm_content=Documentation+CTA'
+				: 'https://simplesocialbuttons.com/documentation/?utm_source=simple-social-buttons-lite&utm_medium=top-banner&utm_campaign=pro-upgrade'
+		);
+		?>"
 		target="_blank"
 		rel="noopener noreferrer"
 		class="ssb-doc-button"

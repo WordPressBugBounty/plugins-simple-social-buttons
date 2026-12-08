@@ -120,6 +120,112 @@ let ssbPlugin = globalThis.ssbPlugin;
 		);
 	};
 
+	/**
+	 * Whether a share button should open the device's native share sheet.
+	 *
+	 * Only for networks listed in SSB.native_share_networks, only on touch devices
+	 * without hover (phones/tablets), only where the Web Share API exists, and only
+	 * when the page is allowed to use it (so the popup fallback opens inside the tap).
+	 *
+	 * @since 7.3.0
+	 * @param {Element} button Share button element.
+	 * @return {boolean} True to use the native share sheet.
+	 */
+	ssbPlugin.ssbCanUseNativeShare = function (button) {
+		let networks = Array.isArray( SSB?.native_share_networks ) ? SSB.native_share_networks : [];
+		let network  = button?.dataset?.ssbNetwork || '';
+
+		if ( ! network || ! networks.includes( network ) ) {
+			return false;
+		}
+
+		if ( typeof navigator.share !== 'function' || typeof globalThis.matchMedia !== 'function' ) {
+			return false;
+		}
+
+		if ( ! ssbPlugin.ssbIsWebShareAllowed() ) {
+			return false;
+		}
+
+		return globalThis.matchMedia( '(hover: none) and (pointer: coarse)' ).matches;
+	};
+
+	/**
+	 * Whether the page is allowed to use the Web Share API.
+	 *
+	 * Sharing is blocked in iframes without allow="web-share" or by a
+	 * Permissions-Policy header (web-share=()). Checking this before the tap
+	 * is handled lets the popup open inside the tap instead of after a
+	 * rejected share, where mobile browsers would block it. Browsers without
+	 * the Permissions Policy API (e.g. Safari) are treated as allowed.
+	 *
+	 * @since 7.3.0
+	 * @return {boolean} True when web share is allowed or cannot be checked.
+	 */
+	ssbPlugin.ssbIsWebShareAllowed = function () {
+		let policy = document.permissionsPolicy || document.featurePolicy;
+
+		if ( ! policy || typeof policy.allowsFeature !== 'function' ) {
+			return true;
+		}
+
+		try {
+			// allowsFeature() is false for names the browser doesn't know, so only
+			// trust it when this browser lists web-share as a policy feature.
+			if ( typeof policy.features === 'function' && ! policy.features().includes( 'web-share' ) ) {
+				return true;
+			}
+
+			return policy.allowsFeature( 'web-share' );
+		} catch ( _err ) {
+			return true;
+		}
+	};
+
+	/**
+	 * Read the shared post URL from a network share URL (its "url" query arg).
+	 *
+	 * @since 7.3.0
+	 * @param {string} shareUrl Network share URL.
+	 * @return {string} Post URL, or empty string.
+	 */
+	ssbPlugin.ssbGetPostUrlFromShareUrl = function (shareUrl) {
+		try {
+			return new URL( shareUrl ).searchParams.get( 'url' ) || '';
+		} catch ( _err ) {
+			return '';
+		}
+	};
+
+	/**
+	 * Open the device's native share sheet; fall back to the share popup.
+	 *
+	 * Must run directly inside the click handler (the browser requires a user tap).
+	 *
+	 * @since 7.3.0
+	 * @param {string} shareUrl      Network share URL (fallback).
+	 * @param {string} popupFeatures Popup window features (fallback).
+	 */
+	ssbPlugin.ssbOpenNativeShare = function (shareUrl, popupFeatures) {
+		let postUrl = ssbPlugin.ssbGetPostUrlFromShareUrl( shareUrl );
+
+		if ( ! postUrl || ( typeof navigator.canShare === 'function' && ! navigator.canShare( { url: postUrl } ) ) ) {
+			globalThis.open( shareUrl, '', popupFeatures );
+			return;
+		}
+
+		navigator.share( { url: postUrl } ).catch(
+			function (err) {
+				// Visitor closed the sheet, or a sheet is already open: nothing to do.
+				if ( err && ( 'AbortError' === err.name || 'InvalidStateError' === err.name ) ) {
+					return;
+				}
+
+				globalThis.open( shareUrl, '', popupFeatures );
+			}
+		);
+	};
+
 	ssbPlugin.initShareActionDelegation = function () {
 		document.addEventListener(
 			'click',
@@ -145,7 +251,11 @@ let ssbPlugin = globalThis.ssbPlugin;
 
 				switch ( action ) {
 				case 'popup':
-					globalThis.open( url, '', popupFeatures );
+					if ( ssbPlugin.ssbCanUseNativeShare( button ) ) {
+						ssbPlugin.ssbOpenNativeShare( url, popupFeatures );
+					} else {
+						globalThis.open( url, '', popupFeatures );
+					}
 					break;
 				case 'blank':
 					globalThis.open( url, '_blank' );

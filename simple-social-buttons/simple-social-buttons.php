@@ -5,7 +5,7 @@
  * Description: Simple Social Buttons adds an advanced set of social media sharing buttons to your WordPress sites,
  * such as: Facebook, Twitter, WhatsApp, Viber, Reddit, LinkedIn and Pinterest.
  * This makes it the most <code>Flexible Social Sharing Plugin ever for Everyone.</code>
- * Version: 7.2.0
+ * Version: 7.3.0
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/?utm_source=simple-social-buttons-lite&utm_medium=author-url-link
  * Requires at least: 5.0
@@ -140,7 +140,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 * @since 1.0.0
 	 * @var string
 	 */
-	public $plugin_version = '7.2.0';
+	public $plugin_version = '7.3.0';
 
 	/**
 	 * Plugin Prefix
@@ -157,6 +157,16 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 * @var string
 	 */
 	public $hide_custom_meta_key = '_ssb_hide';
+
+	/**
+	 * Whether any rendered button set on this request shows share counts or the total.
+	 *
+	 * Used to skip the front-end count refresh (and ssb_cache_timestamp writes) when no counts are displayed.
+	 *
+	 * @since 7.3.0
+	 * @var bool
+	 */
+	private $ssb_counts_rendered = false;
 
 	/**
 	 * Backward compatibility for old property name.
@@ -856,7 +866,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 * @access public
 	 * @param array $info information about post/page.
 	 * @since 6.2.0
-	 * @version 7.0.1
+	 * @version 7.3.0
 	 * @return array
 	 */
 	public function ssb_output_cache_trigger( $info ) {
@@ -866,6 +876,21 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 
 		// Only an admin may force a rebuild via the URL; anonymous visitors always get the cached copy.
 		$ssb_cache_rebuild = ! empty( $_GET['ssb_cache'] ) && current_user_can( 'manage_options' ); // phpcs:ignore
+
+		/**
+		 * Filter whether the front-end share count refresh should run on this page.
+		 *
+		 * Defaults to true only when a rendered button set shows network counts or the total,
+		 * so sites that hide counts make no count API calls or ssb_cache_timestamp writes.
+		 *
+		 * @since 7.3.0
+		 * @param bool $refresh Whether to output the refresh trigger.
+		 * @param int  $post_id Post ID.
+		 */
+		$ssb_refresh_counts = apply_filters( 'ssb_refresh_share_counts', $this->ssb_counts_rendered, $info['postID'] );
+		if ( ! $ssb_refresh_counts && ! $ssb_cache_rebuild ) {
+			return $info;
+		}
 
 		// Return early if we're not on a single page or we have fresh cache.
 		if ( ssb_is_cache_fresh( $info['postID'] ) && ! $ssb_cache_rebuild ) {
@@ -1346,11 +1371,14 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 		$suffix = ssb_asset_min_suffix();
 
 		if ( ! wp_script_is( 'ssb-front-js', 'registered' ) ) {
+			// Add the file time so browsers fetch a rebuilt script even when SSB_VERSION is unchanged (betas).
+			$ssb_front_js_path  = plugin_dir_path( __FILE__ ) . 'assets/js/front' . $suffix . '.js';
+			$ssb_front_js_mtime = file_exists( $ssb_front_js_path ) ? filemtime( $ssb_front_js_path ) : false;
 			wp_register_script(
 				'ssb-front-js',
 				plugins_url( 'assets/js/front' . $suffix . '.js', __FILE__ ),
 				array( 'jquery' ),
-				SSB_VERSION,
+				$ssb_front_js_mtime ? SSB_VERSION . '.' . $ssb_front_js_mtime : SSB_VERSION,
 				true
 			);
 		}
@@ -1420,6 +1448,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 					'ssb_share_popup_window_features',
 					'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600'
 				),
+				'native_share_networks'    => ssb_get_native_share_networks(),
 				'i18n'                     => array(
 					'hide_bar' => __( 'Hide social sharing bar', 'simple-social-buttons' ),
 					'show_bar' => __( 'Show social sharing bar', 'simple-social-buttons' ),
@@ -1886,7 +1915,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 *
 	 * @access public
 	 * @since 1.0.0
-	 * @version 7.2.0
+	 * @version 7.3.0
 	 * @return string
 	 */
 	public function ssb_generate_buttons_code( $order = null, $show_count = false, $show_total = false, $extra_data = array(), $image = false ) {
@@ -2010,6 +2039,10 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 		 */
 		$show_count = apply_filters( 'ssb_network_counts', $show_count, $share_counts, $extra_data );
 
+		if ( $show_count || $show_total ) {
+			$this->ssb_counts_rendered = true;
+		}
+
 		/**
 		 * 'ssb_active_network' is the filter activated share network.
 		 *
@@ -2091,6 +2124,19 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 		if ( $ssb_is_amp ) {
 			$ssb_element_tag = 'a';
 		}
+
+		/**
+		 * Filter how the Email share button opens its mailto: link.
+		 *
+		 * 'mailto' (default) opens it in the current tab, which hands off to a desktop email app.
+		 * 'blank' opens it in a new tab, so visitors using webmail (e.g. Gmail as the mailto handler)
+		 * stay on the site; visitors with a desktop email app may see an empty tab in some browsers.
+		 *
+		 * @since 7.3.0
+		 * @param string $action 'mailto' or 'blank'.
+		 */
+		$ssb_email_action = 'blank' === apply_filters( 'ssb_email_share_action', 'mailto' ) ? 'blank' : 'mailto';
+
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
 		foreach ( $arr_buttons as $button_name => $button_sort ) {
 			$ssb_attr_html = $ssb_base_attr_html
@@ -2125,6 +2171,9 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 			$ssb_ck_custom_blank = $ssb_is_amp
 				? ' ' . $ssb_click_attr . '="window.open(this.getAttribute(\'data-href\')||this.dataset.href,\'_blank\');return false;"'
 				: ' data-ssb-share-action="blank"';
+			if ( 'blank' === $ssb_email_action ) {
+				$ssb_ck_mailto = $ssb_ck_blank;
+			}
 
 			/**
 			 * Fix the duplication of buttons by resetting the variable.
@@ -3483,7 +3532,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 *
 	 * @access public
 	 * @since 2.0.9
-	 * @version 7.0.1
+	 * @version 7.3.0
 	 * @return string
 	 */
 	public function ssb_add_meta_tags() {
@@ -3497,35 +3546,47 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 			return;
 		}
 
-		$og_tag  = '';
-		$og_tag .= PHP_EOL . '<!-- Open Graph Meta Tags generated by Simple Social Buttons ' . $this->plugin_version . ' -->' . PHP_EOL;
-		if ( $this->og_get_title() ) {
-			$og_tag .= '<meta property="og:title" content="' . esc_attr( get_the_title() . ' - ' . get_bloginfo( 'name' ) ) . '" />' . PHP_EOL;
+		$og_tag = '';
+
+		// Skip our Open Graph / Twitter tags when an SEO plugin already prints them.
+		$print_og      = ! $this->ssb_seo_plugin_outputs_og_tags();
+		$print_twitter = ! $this->ssb_seo_plugin_outputs_twitter_tags();
+
+		if ( $print_og || $print_twitter ) {
+			$og_tag .= PHP_EOL . '<!-- Open Graph Meta Tags generated by Simple Social Buttons ' . $this->plugin_version . ' -->' . PHP_EOL;
 		}
 
-		// Add option for og type.
-		$og_type = ( is_singular( 'post' ) ) ? 'article' : 'website';
+		if ( $print_og ) {
+			if ( $this->og_get_title() ) {
+				$og_tag .= '<meta property="og:title" content="' . esc_attr( get_the_title() . ' - ' . get_bloginfo( 'name' ) ) . '" />' . PHP_EOL;
+			}
 
-		$og_tag .= '<meta property="og:type" content="' . esc_attr( $og_type ) . '" />' . PHP_EOL;
+			// Add option for og type.
+			$og_type = ( is_singular( 'post' ) ) ? 'article' : 'website';
 
-		if ( $this->og_get_description() ) {
-			$og_tag .= '<meta property="og:description" content="' . esc_attr( $this->og_get_description() ) . '" />' . PHP_EOL;
-		}
-		$og_tag .= '<meta property="og:url" content="' . esc_url( get_permalink() ) . '" />' . PHP_EOL;
-		if ( $this->og_get_blog() ) {
-			$og_tag .= '<meta property="og:site_name" content="' . esc_attr( $this->og_get_blog() ) . '" />' . PHP_EOL;
-		}
-		$og_tag .= $this->get_og_image();
+			$og_tag .= '<meta property="og:type" content="' . esc_attr( $og_type ) . '" />' . PHP_EOL;
 
-		$og_tag .= '<meta name="twitter:card" content="summary_large_image" />' . PHP_EOL;
-		if ( $this->og_get_description() ) {
-			$og_tag .= '<meta name="twitter:description" content="' . esc_attr( $this->get_excerpt_by_id( get_the_ID() ) ) . '" />' . PHP_EOL;
+			if ( $this->og_get_description() ) {
+				$og_tag .= '<meta property="og:description" content="' . esc_attr( $this->og_get_description() ) . '" />' . PHP_EOL;
+			}
+			$og_tag .= '<meta property="og:url" content="' . esc_url( get_permalink() ) . '" />' . PHP_EOL;
+			if ( $this->og_get_blog() ) {
+				$og_tag .= '<meta property="og:site_name" content="' . esc_attr( $this->og_get_blog() ) . '" />' . PHP_EOL;
+			}
+			$og_tag .= $this->get_og_image();
 		}
 
-		if ( $this->og_get_title() ) {
-			$og_tag .= '<meta name="twitter:title" content="' . esc_attr( get_the_title() . ' - ' . get_bloginfo( 'name' ) ) . '" />' . PHP_EOL;
+		if ( $print_twitter ) {
+			$og_tag .= '<meta name="twitter:card" content="summary_large_image" />' . PHP_EOL;
+			if ( $this->og_get_description() ) {
+				$og_tag .= '<meta name="twitter:description" content="' . esc_attr( $this->get_excerpt_by_id( get_the_ID() ) ) . '" />' . PHP_EOL;
+			}
+
+			if ( $this->og_get_title() ) {
+				$og_tag .= '<meta name="twitter:title" content="' . esc_attr( get_the_title() . ' - ' . get_bloginfo( 'name' ) ) . '" />' . PHP_EOL;
+			}
+			$og_tag .= $this->generate_twitter_image();
 		}
-		$og_tag .= $this->generate_twitter_image();
 
 		$snapchat_client_id = ssb_get_snapchat_client_id();
 		if ( $snapchat_client_id && $this->ssb_has_snapchat_network() ) {
@@ -3533,6 +3594,81 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 		}
 
 		echo apply_filters( 'ssb_og_tag', $og_tag ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Check which tags a known SEO plugin already prints.
+	 *
+	 * Yoast SEO: Open Graph and Twitter are checked separately, because each can be
+	 * turned off in its settings. Rank Math: prints both.
+	 *
+	 * @access public
+	 * @since 7.3.0
+	 * @return array {
+	 *     @type bool $og      True when the SEO plugin prints Open Graph tags.
+	 *     @type bool $twitter True when the SEO plugin prints Twitter tags.
+	 * }
+	 */
+	public function ssb_get_seo_plugin_tag_output() {
+		$output = array(
+			'og'      => false,
+			'twitter' => false,
+		);
+
+		if ( defined( 'WPSEO_VERSION' ) && class_exists( 'WPSEO_Options' ) ) {
+			$output['og']      = (bool) WPSEO_Options::get( 'opengraph', true );
+			$output['twitter'] = (bool) WPSEO_Options::get( 'twitter', true );
+		} elseif ( defined( 'RANK_MATH_VERSION' ) ) {
+			$output['og']      = true;
+			$output['twitter'] = true;
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Check whether to skip the Simple Social Buttons Open Graph tags.
+	 *
+	 * True when Yoast SEO (with Open Graph on) or Rank Math prints them. Themes or
+	 * other plugins that print their own tags can use the `ssb_skip_og_tags` filter.
+	 *
+	 * @access public
+	 * @since 7.3.0
+	 * @return bool True to skip the Open Graph tags.
+	 */
+	public function ssb_seo_plugin_outputs_og_tags() {
+		$output = $this->ssb_get_seo_plugin_tag_output();
+
+		/**
+		 * Filter whether to skip the Simple Social Buttons Open Graph tags.
+		 * The snapchat:app_id tag is still printed.
+		 *
+		 * @since 7.3.0
+		 * @param bool $detected True when a known SEO plugin prints Open Graph tags.
+		 */
+		return (bool) apply_filters( 'ssb_skip_og_tags', $output['og'] );
+	}
+
+	/**
+	 * Check whether to skip the Simple Social Buttons Twitter tags.
+	 *
+	 * True when Yoast SEO (with Twitter on) or Rank Math prints them. Themes or
+	 * other plugins that print their own tags can use the `ssb_skip_twitter_tags` filter.
+	 *
+	 * @access public
+	 * @since 7.3.0
+	 * @return bool True to skip the Twitter tags.
+	 */
+	public function ssb_seo_plugin_outputs_twitter_tags() {
+		$output = $this->ssb_get_seo_plugin_tag_output();
+
+		/**
+		 * Filter whether to skip the Simple Social Buttons Twitter tags.
+		 *
+		 * @since 7.3.0
+		 * @param bool $detected True when a known SEO plugin prints Twitter tags.
+		 */
+		return (bool) apply_filters( 'ssb_skip_twitter_tags', $output['twitter'] );
 	}
 
 
@@ -3602,7 +3738,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 * @param WP_Post|object $post Post object.
 	 * @access public
 	 * @since 2.0.10
-	 * @version 7.0.1
+	 * @version 7.3.0
 	 * @return string
 	 */
 	public function get_content_images( $post ) {
@@ -3611,35 +3747,180 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 			return;
 		}
 
-		$content = $post->post_content;
-		$images  = '';
-		if ( preg_match_all( '`<img [^>]+>`', $content, $matches ) ) {
-			foreach ( $matches[0] as $img ) {
-				if ( preg_match( '`src=(["\'])(.*?)\1`', $img, $match ) ) {
-					$images .= '<meta property="og:image" content="' . esc_url( $match[2] ) . '" />' . PHP_EOL;
-				}
-			}
-		}
-		return $images;
+		return $this->ssb_build_image_tags( 'og:image', $this->ssb_get_content_image_urls( $post ) );
 	}
 
+	/**
+	 * Get the valid image URLs used in the post content.
+	 *
+	 * Shortcodes in the src are run first, and only absolute http(s) URLs are
+	 * kept, so broken values such as `[bloginfo key='template_url']/...` or
+	 * `data:` URIs are dropped. Duplicates are removed.
+	 *
+	 * @param WP_Post|object $post Post object.
+	 * @access public
+	 * @since 7.3.0
+	 * @return string[] Image URLs.
+	 */
+	public function ssb_get_content_image_urls( $post ) {
+		$urls = array();
+
+		if ( empty( $post->post_content ) || ! preg_match_all( '`<img [^>]+>`', $post->post_content, $matches ) ) {
+			return $urls;
+		}
+
+		foreach ( $matches[0] as $img ) {
+			if ( ! preg_match( '`src=(["\'])(.*?)\1`', $img, $match ) ) {
+				continue;
+			}
+
+			$url = $this->ssb_get_valid_image_url( $match[2] );
+			if ( $url ) {
+				$urls[] = $url;
+			}
+		}
+
+		return array_values( array_unique( $urls ) );
+	}
+
+	/**
+	 * Resolve an image src to an absolute http(s) URL.
+	 *
+	 * @param string $src Raw src attribute value.
+	 * @access public
+	 * @since 7.3.0
+	 * @return string Image URL, or an empty string if the src is not a valid http(s) URL.
+	 */
+	public function ssb_get_valid_image_url( $src ) {
+		$url = trim( html_entity_decode( do_shortcode( (string) $src ), ENT_QUOTES, 'UTF-8' ) );
+
+		// Protocol-relative URL.
+		if ( 0 === strpos( $url, '//' ) ) {
+			$url = set_url_scheme( $url );
+		}
+
+		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
+		$host   = (string) wp_parse_url( $url, PHP_URL_HOST );
+
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) || '' === $host || preg_match( '/[\s\[\]<>"]/', $url ) ) {
+			return '';
+		}
+
+		return esc_url_raw( $url );
+	}
+
+	/**
+	 * Get the share image URLs for the current post.
+	 *
+	 * Order: featured image, then images in the post content, then the default
+	 * image (site logo or site icon). Only the first image is returned by default,
+	 * because networks use only the first one.
+	 *
+	 * @access public
+	 * @since 7.3.0
+	 * @return string[] Image URLs.
+	 */
+	public function ssb_get_share_image_urls() {
+		static $cache = array();
+
+		$post_id = (int) get_the_ID();
+
+		if ( ! isset( $cache[ $post_id ] ) ) {
+			$urls = array();
+
+			if ( $post_id && has_post_thumbnail( $post_id ) ) {
+				$thumbnail_url = wp_get_attachment_url( get_post_thumbnail_id( $post_id ) );
+				if ( $thumbnail_url ) {
+					$urls[] = $thumbnail_url;
+				}
+			}
+
+			if ( empty( $urls ) && $post_id ) {
+				$urls = $this->ssb_get_content_image_urls( get_post( $post_id ) );
+			}
+
+			if ( empty( $urls ) ) {
+				$default_url = $this->ssb_get_default_share_image_url();
+				if ( $default_url ) {
+					$urls[] = $default_url;
+				}
+			}
+
+			$cache[ $post_id ] = $urls;
+		}
+
+		/**
+		 * Filter the maximum number of og:image / twitter:image tags printed.
+		 *
+		 * @since 7.3.0
+		 * @param int $limit Maximum number of images. 0 or less prints all images. Default 1.
+		 */
+		$limit = (int) apply_filters( 'ssb_share_image_limit', 1 );
+
+		return $limit > 0 ? array_slice( $cache[ $post_id ], 0, $limit ) : $cache[ $post_id ];
+	}
+
+	/**
+	 * Build image meta tags from a list of URLs.
+	 *
+	 * @param string   $property Meta property, e.g. og:image or twitter:image.
+	 * @param string[] $urls     Image URLs.
+	 * @access public
+	 * @since 7.3.0
+	 * @return string Meta tags.
+	 */
+	public function ssb_build_image_tags( $property, $urls ) {
+		$tags = '';
+
+		foreach ( (array) $urls as $url ) {
+			$tags .= '<meta property="' . esc_attr( $property ) . '" content="' . esc_url( $url ) . '" />' . PHP_EOL;
+		}
+
+		return $tags;
+	}
 
 	/**
 	 * Get the featured image / meta for open graph.
 	 *
 	 * @access public
 	 * @since 2.0.10
-	 * @version 7.0.1
+	 * @version 7.3.0
 	 * @return string Meta tag og:image for meta
 	 */
 	public function generate_og_image() {
-		$_post_id = (int) get_the_ID();
+		return $this->ssb_build_image_tags( 'og:image', $this->ssb_get_share_image_urls() );
+	}
 
-		if ( has_post_thumbnail( $_post_id ) ) {
-			return '<meta property="og:image" content="' . esc_url( wp_get_attachment_url( get_post_thumbnail_id( get_the_ID() ) ) ) . '" />' . PHP_EOL;
+	/**
+	 * Get the default share image URL, used when the post has no featured image
+	 * and no valid images in its content.
+	 *
+	 * Uses the site logo, unless it is an SVG (Facebook does not show SVG images),
+	 * then the site icon at 512px.
+	 *
+	 * @access public
+	 * @since 7.3.0
+	 * @return string Image URL, or an empty string if neither is set.
+	 */
+	public function ssb_get_default_share_image_url() {
+		$image_url = '';
+		$logo_id   = (int) get_theme_mod( 'custom_logo' );
+
+		if ( $logo_id && 'image/svg+xml' !== get_post_mime_type( $logo_id ) ) {
+			$image_url = (string) wp_get_attachment_image_url( $logo_id, 'full' );
 		}
 
-		return $this->get_content_images( get_post( $_post_id ) );
+		if ( '' === $image_url ) {
+			$image_url = (string) get_site_icon_url( 512 );
+		}
+
+		/**
+		 * Filter the default share image used when a post has no images.
+		 *
+		 * @since 7.3.0
+		 * @param string $image_url Site logo or site icon URL, or an empty string.
+		 */
+		return (string) apply_filters( 'ssb_default_og_image', $image_url );
 	}
 
 	/**
@@ -3662,17 +3943,11 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 *
 	 * @access public
 	 * @since 2.0.10
-	 * @version 7.0.1
+	 * @version 7.3.0
 	 * @return mixed
 	 */
 	public function generate_twitter_image() {
-		$_post_id = (int) get_the_ID();
-
-		if ( has_post_thumbnail( $_post_id ) ) {
-			return '<meta property="twitter:image" content="' . esc_url( wp_get_attachment_url( get_post_thumbnail_id( get_the_ID() ) ) ) . '" />' . PHP_EOL;
-		}
-
-		return $this->get_twitter_content_images( get_post( $_post_id ) );
+		return $this->ssb_build_image_tags( 'twitter:image', $this->ssb_get_share_image_urls() );
 	}
 
 	/**
@@ -3681,7 +3956,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 	 * @param WP_Post|object $post Post object.
 	 * @access public
 	 * @since 2.0.10
-	 * @version 7.0.1
+	 * @version 7.3.0
 	 * @return string|false
 	 */
 	public function get_twitter_content_images( $post ) {
@@ -3690,16 +3965,7 @@ class SimpleSocialButtonsPR { // phpcs:ignore
 			return;
 		}
 
-		$content = $post->post_content;
-		$images  = '';
-		if ( preg_match_all( '`<img [^>]+>`', $content, $matches ) ) {
-			foreach ( $matches[0] as $img ) {
-				if ( preg_match( '`src=(["\'])(.*?)\1`', $img, $match ) ) {
-					$images .= '<meta property="twitter:image" content="' . esc_url( $match[2] ) . '" />' . PHP_EOL;
-				}
-			}
-		}
-		return $images;
+		return $this->ssb_build_image_tags( 'twitter:image', $this->ssb_get_content_image_urls( $post ) );
 	}
 	/**
 	 * User to convert http to https or vice versa.

@@ -3,8 +3,8 @@ Contributors: hiddenpearls, WPBrigade, desideveloper
 Donate link: https://simplesocialbuttons.com/?utm_source=simple-social-buttons-lite&utm_medium=donate-link
 Tags: Social Share, Social buttons, Social Media Share, Social Sharing, Share buttons
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 7.2.0
+Tested up to: 7.2
+Stable tag: 7.3.0
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -113,7 +113,7 @@ That's it. Buttons will show on your blog posts or any custom type you want. Jus
 
 = How to use it? =
 
-Check the written [documentation](https://simplesocialbuttons.com/documentation/) with screenshots.
+Check the written [documentation](https://simplesocialbuttons.com/documentation/?utm_source=wp-org&utm_medium=FAQ&utm_campaign=pro-upgrade) with screenshots.
 
 = Why use this plugin? =
 
@@ -160,6 +160,18 @@ theme = theme1 or theme2 or theme3 or theme4  or Flat or Circle or Official
 9. Social Share buttons on flyins.
 
 == Changelog ==
+
+= 7.3.0 – 2026-12-08 =
+* New Feature: Posts with no images now use your site logo (or site icon) as the share image on Facebook, X and LinkedIn.
+* Enhancement: On mobile, the LinkedIn button now opens the phone's share menu, so visitors can share with the LinkedIn app.
+* Enhancement: Open Graph tags are no longer duplicated when Yoast SEO or Rank Math is active.
+* Enhancement: Added the `ssb_email_share_action` filter to make the Email button open in a new tab.
+* Bugfix: Share counts now refresh only on pages that show them, reducing background requests and database writes.
+* Bugfix: Broken image links in post content are no longer used as share images.
+* Bugfix: A deleted featured image no longer leaves an empty share image tag.
+* Developer: Added the `ssb_native_share_networks` and `ssb_refresh_share_counts` filters to control the mobile share menu and share-count refresh.
+* Developer: Added the `ssb_default_og_image`, `ssb_share_image_limit`, `ssb_skip_og_tags` and `ssb_skip_twitter_tags` filters to change the default share image, the number of share images, and whether Open Graph and Twitter tags are printed.
+* Compatibility: Compatible with WordPress 7.2.
 
 = 7.2.0 – 2026-10-19 =
 * New Feature: Added a sticky Save button that follows you while scrolling settings.
@@ -652,6 +664,9 @@ theme = theme1 or theme2 or theme3 or theme4  or Flat or Circle or Official
 * Fixed users permission
 
 == Upgrade Notice ==
+
+= 7.3.0 =
+* Site logo fallback for share images, LinkedIn app sharing on mobile, and fewer background requests. Sites using Yoast SEO or Rank Math now get their Open Graph tags from that plugin only.
 
 = 7.2.0 =
 * Sticky save bar, cache-purge menu, and share-count reliability fixes. Update now.

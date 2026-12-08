@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ssb/click-to-tweet",
+	"title": "Click to Post",
+	"category": "common",
+	"icon": "twitter",
+	"description": "SSB Click to post easy way to post your content.",
+	"keywords": [ "twiter", "clicktotweet", "ssb" ],
+	"textdomain": "simple-social-buttons",
+	"attributes": {
+		"theme": {
+			"type": "string",
+			"default": "twitter-round"
+		},
+		"tweet": {
+			"type": "string",
+			"default": ""
+		},
+		"front": {
+			"type": "string",
+			"default": ""
+		},
+		"IncludePageLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"IncludeVia": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTweetButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"align": [ "center", "wide", "full" ]
+	}
+}

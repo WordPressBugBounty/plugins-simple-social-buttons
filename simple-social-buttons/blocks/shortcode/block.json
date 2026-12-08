@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ssb/shortcode",
+	"title": "Simple Social Buttons",
+	"category": "common",
+	"icon": "networking",
+	"description": "Simple Social Buttons adds an advanced set of social media sharing buttons to your sites, such as: Facebook, WhatsApp, Viber, Twitter, Reddit, LinkedIn and Pinterest.",
+	"keywords": [ "Social Share", "Button", "ssb" ],
+	"textdomain": "simple-social-buttons",
+	"attributes": {
+		"theme": {
+			"type": "string",
+			"default": "simple-icons"
+		},
+		"counter": {
+			"type": "boolean",
+			"default": false
+		},
+		"showTotalCount": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"order": {
+			"type": "string",
+			"default": "fbshare,twitter,linkedin"
+		},
+		"likeButtonSize": {
+			"type": "string",
+			"default": "small"
+		},
+		"alignment": {
+			"type": "string",
+			"default": "left"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"align": [ "center", "wide", "full" ]
+	}
+}
