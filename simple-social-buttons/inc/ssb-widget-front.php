@@ -32,13 +32,6 @@ if ( ! empty( $widget_title ) ) {
 	</a>
 <?php endif; ?>
 
-<?php if ( $display === $show_google_plus ) : ?>
-	<a class="ssb_button simplesocial-gplus-follow" rel="noopener" href="https://plus.google.com/<?php echo esc_attr( $google_id ); ?>" target="_blank">
-		<span class="simplesocialtxt"><?php echo esc_html( $google_text ); ?> </span>
-		<span class="widget_counter"> <?php echo ( $display === $google_show_counter ) ? esc_html( $google_follower ) : ''; ?> </span>
-	</a>
-<?php endif; ?>
-
 <?php if ( $display === $show_youtube ) : ?>
 	<a
 		class="ssb_button simplesocial-yt-follow"
@@ -70,7 +63,6 @@ if ( ! empty( $widget_title ) ) {
 		<span class="simplesocialtxt"><?php echo esc_html( $whatsapp_text ); ?> </span>
 	</a>
 <?php endif; ?>
-
 
 </section>
 <?php

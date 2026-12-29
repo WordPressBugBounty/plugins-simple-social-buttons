@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:20+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Paprasti socialiniai mygtukai"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Kurioms puslap\u0117ms \u0161i\u0105 savait\u0119 suma\u017e\u0117jo srautas?"
+            ],
+            "Where do my buyers come from?": [
+                "I\u0161 kur ateina mano pirk\u0117jai?"
+            ],
+            "Which posts gained the most views?": [
+                "Kuriems \u012fra\u0161ams buvo daugiausia per\u017ei\u016br\u0173?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Kaip mano svetain\u0117 pasirod\u0117 per pastar\u0105sias 7 dienas?"
+            ],
+            "Analytify MCP announcement": [
+                "Analytify MCP prane\u0161imas"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NAUJA"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Tiesiog paklauskite savo Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Pavyzdin\u0117 klausimas: Kurioms puslap\u0117ms \u0161i\u0105 savait\u0119 suma\u017e\u0117jo srautas?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Dirba su Claude, ChatGPT ir kitomis AI programomis"
+            ],
+            "In Your AI App": [
+                "J\u016bs\u0173 AI programoje"
+            ],
+            "See How It Works": [
+                "\u017di\u016br\u0117ti, kaip tai veikia"
+            ],
+            "(opens in a new tab)": [
+                "(atsidaro naujame skirtuke)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "U\u017erakinti Analytify MCP prane\u0161im\u0105"
             ],
             "Post Type Settings": [
                 "\u012era\u0161\u0173 tipo nustatymai"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "El. pa\u0161tas"
-            ],
-            "Name": [
-                "Vardas"
             ],
             "Recommended Plugins": [
                 "Rekomenduojami papildiniai"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Spustel\u0117kite \u010dia, kad aktyvuotum\u0117te Pro"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Pavyzdys: 3 puslapiai suma\u017e\u0117jo, daugiausia i\u0161 Google organinio srauto. Did\u017eiausias kritimas yra j\u016bs\u0173 kainodaros puslapyje."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Pavyzdys: Organin\u0117 paie\u0161ka atne\u0161a daugiausia pirkim\u0173, po to seka el. pa\u0161tas."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Pavyzdys: J\u016bs\u0173 geriausias \u012fra\u0161as \u0161\u012f m\u0117nes\u012f daugiau nei padvigubino savo per\u017ei\u016bras."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Pavyzdys: Apsilankymai padid\u0117jo, dauguma nauj\u0173 skaitytoj\u0173 at\u0117jo i\u0161 Google, o mobilieji \u012frenginiai augo grei\u010diausiai."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Klauskite savo Google Analytics bet ko, paprasta angl\u0173 kalba."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP atsako"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT ir kitos AI programos"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Veikia su geriausiomis AI programomis \u00b7 Nereikia \u012fdiegti"
+            ],
+            "See What You Can Ask": [
+                "\u017di\u016br\u0117kite, k\u0105 galite klausti"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro nuo $8.25\/m\u0117n., apmokama kasmet"
+            ],
             "Please enter your email.": [
                 "Pra\u0161ome \u012fvesti savo el. pa\u0161t\u0105."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Naujienlai\u0161kis"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "WordPress gidai ir papildini\u0173 atnaujinimai, ma\u017edaug kart\u0105 per m\u0117nes\u012f."
+            ],
+            "Name (optional)": [
+                "Vardas (pasirinktinai)"
             ],
             "Subscribing": [
                 "U\u017esiprenumeruojama"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "\u012emon\u0117s logotipas"
             ],
-            "Tab content not found": [
-                "Skirtuko turinys nerastas"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Nustatymai i\u0161saugoti, bet ne individualus mygtukas: jam reikia \u017eym\u0117s ir galiojan\u010dio URL."
             ],
             "Settings saved successfully!": [
                 "Nustatymai s\u0117kmingai i\u0161saugoti!"
+            ],
+            "Tab content not found": [
+                "Skirtuko turinys nerastas"
             ],
             "Loading\u2026": [
                 "Kraunama\u2026"

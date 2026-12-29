@@ -457,7 +457,7 @@ if ( ! class_exists( 'SimpleSocialButtonsPR_Admin' ) ) :
 				padding: 15px 15px 15px 0;
 				background-color: #fff;
 				border-radius: 3px;
-				margin: 20px 20px 0 0;
+				margin: 20px 20px 20px 0;
 				border-left: 4px solid transparent;
 			}
 			.ssb-review-notice:after {
@@ -466,14 +466,14 @@ if ( ! class_exists( 'SimpleSocialButtonsPR_Admin' ) ) :
 				clear: both;
 			}
 			.ssb-review-thumbnail {
-				width: 114px;
+				width: 190px;
 				float: left;
 				line-height: 80px;
 				text-align: center;
 				border-right: 4px solid transparent;
 			}
 			.ssb-review-thumbnail img {
-				width: 74px;
+				width: 150px;
 				vertical-align: middle;
 			}
 			.ssb-review-text {
@@ -512,7 +512,7 @@ if ( ! class_exists( 'SimpleSocialButtonsPR_Admin' ) ) :
 			</style>
 			<div class="ssb-review-notice">
 			<div class="ssb-review-thumbnail">
-			<img src="<?php echo esc_url( plugins_url( '../assets/images/ssb_grey_logo.png', __FILE__ ) ); ?>" alt="">
+			<img src="<?php echo esc_url( plugins_url( '../assets/images/ssb-logo.svg', __FILE__ ) ); ?>" alt="">
 		</div>
 		<div class="ssb-review-text">
 		<h3><?php esc_html_e( 'Leave A Review?', 'simple-social-buttons' ); ?></h3>

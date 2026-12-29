@@ -4,7 +4,7 @@ Donate link: https://simplesocialbuttons.com/?utm_source=simple-social-buttons-l
 Tags: Social Share, Social buttons, Social Media Share, Social Sharing, Share buttons
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 7.3.0
+Stable tag: 7.3.1
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -109,6 +109,32 @@ Simple Social Buttons is currently in the following languages:
 
 That's it. Buttons will show on your blog posts or any custom type you want. Just select it from each section.
 
+== External services ==
+
+This plugin connects to the third-party services below. Each one is used only when the related feature is turned on or used.
+
+**Share buttons (visitor clicks a button)**
+Clicking a share button opens the selected network's own share page in a new window. The page URL and title are sent to that network: Facebook, X (Twitter), LinkedIn, Pinterest, Reddit, WhatsApp, Telegram, Tumblr, Threads, Bluesky, LINE, Mastodon (via mastodonshare.com), VK, Viber, Facebook Messenger and Snapchat. Nothing is sent until the visitor clicks.
+Clicking the Pinterest button also loads Pinterest's pin tool from assets.pinterest.com.
+Terms and privacy: [Facebook](https://www.facebook.com/privacy/policy/), [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [Pinterest](https://policy.pinterest.com/privacy-policy), [Reddit](https://www.reddit.com/policies/privacy-policy), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy), [Telegram](https://telegram.org/privacy), [Tumblr](https://www.tumblr.com/privacy), [Threads](https://help.instagram.com/515230437301944), [Bluesky](https://bsky.social/about/support/privacy-policy), [LINE](https://line.me/en/terms/policy/), [Mastodon Share](https://mastodonshare.com/), [VK](https://vk.com/privacy), [Viber](https://www.viber.com/en/terms/viber-privacy-policy/), [Messenger](https://www.facebook.com/privacy/policy/), [Snapchat](https://values.snap.com/privacy/privacy-policy).
+
+**Snapchat Creative Kit (Snapchat button enabled)**
+When the Snapchat button is active, every page that shows it loads Snap's Creative Kit SDK from sdk.snapkit.com. Snap receives the visitor's browser request (IP address, user agent, page URL) and the SDK reports anonymous usage metrics to api.snapkit.com.
+[Snap Terms](https://snap.com/en-US/terms) · [Snap Privacy Policy](https://values.snap.com/privacy/privacy-policy)
+
+**Share counts (share counts enabled)**
+To show share counts, your server sends the post URL to: graph.facebook.com (Facebook, using your Facebook App ID/Secret), counts.twitcount.com (X), api.tumblr.com (Tumblr) and api.line.me (LINE). Counts are cached and refreshed in the background.
+[Facebook Privacy](https://www.facebook.com/privacy/policy/) · [TwitCount](https://twitcount.com/) · [Tumblr Privacy](https://www.tumblr.com/privacy) · [LINE Privacy](https://line.me/en/terms/policy/)
+
+**Social Follow widget (widget added with API details)**
+To show follower counts, your server sends the account IDs and API keys you enter to: graph.facebook.com (Facebook), api.twitter.com (X), www.googleapis.com (YouTube Data API), api.instagram.com (Instagram) and pinterest.com (Pinterest).
+[Facebook Privacy](https://www.facebook.com/privacy/policy/) · [X Privacy](https://x.com/en/privacy) · [Google Privacy](https://policies.google.com/privacy) and [YouTube Terms](https://www.youtube.com/t/terms) · [Instagram Privacy](https://privacycenter.instagram.com/policy) · [Pinterest Privacy](https://policy.pinterest.com/privacy-policy)
+
+**Google Fonts (plugin admin screens)**
+The plugin's own admin pages and the Widgets screen load the Urbanist font, and the usage-data opt-in screen loads the Poppins font, from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). When you open those screens, your browser sends its IP address and user agent to Google. Other dashboard pages and the front end of your site load nothing from Google Fonts.
+[Google Fonts Privacy](https://developers.google.com/fonts/faq/privacy) · [Google Privacy](https://policies.google.com/privacy)
+
+
 == Frequently Asked Questions ==
 
 = How to use it? =
@@ -160,6 +186,18 @@ theme = theme1 or theme2 or theme3 or theme4  or Flat or Circle or Official
 9. Social Share buttons on flyins.
 
 == Changelog ==
+
+= 7.3.1 – 2026-12-29 =
+* Bugfix: Snapchat button now opens one share window instead of two.
+* Bugfix: Share buttons now show on archive, category, tag and search pages in block themes.
+* Bugfix: Open Graph tags now print when Rank Math is active but its Open Graph output is off.
+* Bugfix: Fixed incomplete icons in the "simple-icons" design and a Viber console error.
+* Bugfix: Image share buttons (Pro) now share the post title instead of the site name.
+* Bugfix: Fixed PHP warnings when sidebar settings were saved without all values.
+* Bugfix: Fixed sticky Save bar, settings header and Click To Post preview layout issues.
+* Bugfix: Fixed "simple-round" icon height and upgrade button text alignment.
+* Bugfix: The Import / Export screen no longer turns dark; it now matches the rest of the light WordPress admin.
+* Tweak: Introduced Analytify MCP.
 
 = 7.3.0 – 2026-12-08 =
 * New Feature: Posts with no images now use your site logo (or site icon) as the share image on Facebook, X and LinkedIn.
@@ -664,6 +702,9 @@ theme = theme1 or theme2 or theme3 or theme4  or Flat or Circle or Official
 * Fixed users permission
 
 == Upgrade Notice ==
+
+= 7.3.1 =
+* Fixes the share-buttons blocks not showing on the front end in 7.3.0, Snapchat opening two windows, and missing buttons on archive pages in block themes, and adds an Analytify MCP announcement. Update recommended.
 
 = 7.3.0 =
 * Site logo fallback for share images, LinkedIn app sharing on mobile, and fewer background requests. Sites using Yoast SEO or Rank Math now get their Open Graph tags from that plugin only.

@@ -66,9 +66,27 @@ let ssbPlugin = globalThis.ssbPlugin;
 			return;
 		}
 
+		// Bind each button once: the inline snapKitInit (SDK load) and this
+		// function (DOMContentLoaded, icon-limit popup) can both run.
 		let bindButtons = function () {
 			if ( globalThis.snap?.creativekit?.initalizeShareButtons ) {
-				globalThis.snap.creativekit.initalizeShareButtons( buttons );
+				let unbound = Array.prototype.filter.call(
+					buttons,
+					function ( button ) {
+						return button.dataset.ssbSnapBound !== '1';
+					}
+				);
+
+				unbound.forEach(
+					function ( button ) {
+						button.dataset.ssbSnapBound = '1';
+					}
+				);
+
+				if ( unbound.length ) {
+					globalThis.snap.creativekit.initalizeShareButtons( unbound );
+				}
+
 				return true;
 			}
 

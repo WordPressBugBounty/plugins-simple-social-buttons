@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:13+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Enkle sociale knapper"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Hvilke sider mistede trafik denne uge?"
+            ],
+            "Where do my buyers come from?": [
+                "Hvor kommer mine k\u00f8bere fra?"
+            ],
+            "Which posts gained the most views?": [
+                "Hvilke indl\u00e6g fik flest visninger?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Hvordan har min side klaret sig de sidste 7 dage?"
+            ],
+            "Analytify MCP announcement": [
+                "Analytify MCP meddelelse"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NY"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Sp\u00f8rg bare din Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Eksempelsp\u00f8rgsm\u00e5l: Hvilke sider mistede trafik denne uge?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Fungerer med Claude, ChatGPT og andre AI-apps"
+            ],
+            "In Your AI App": [
+                "I din AI-app"
+            ],
+            "See How It Works": [
+                "Se hvordan det fungerer"
+            ],
+            "(opens in a new tab)": [
+                "(\u00e5bner i en ny fane)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Afvis Analytify MCP meddelelse"
             ],
             "Post Type Settings": [
                 "Indstillinger for indl\u00e6gstype"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "Email"
-            ],
-            "Name": [
-                "Navn"
             ],
             "Recommended Plugins": [
                 "Anbefalede plugins"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Klik her for at aktivere Pro"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Eksempel: 3 sider faldt, prim\u00e6rt fra Google organisk. Det st\u00f8rste fald er p\u00e5 din prisside."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Eksempel: Organisk s\u00f8gning giver flest k\u00f8b, efterfulgt af e-mail."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Eksempel: Dit topindl\u00e6g denne m\u00e5ned mere end fordoblede sine visninger."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Eksempel: Bes\u00f8g er steget, de fleste nye l\u00e6sere kom fra Google, og mobil voksede hurtigst."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Sp\u00f8rg din Google Analytics om hvad som helst, p\u00e5 almindeligt engelsk."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP svarer"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT og andre AI-apps"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Fungerer med top AI-apps \u00b7 Ingen installation"
+            ],
+            "See What You Can Ask": [
+                "Se hvad du kan sp\u00f8rge om"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro fra $8,25\/md, faktureres \u00e5rligt"
+            ],
             "Please enter your email.": [
                 "Indtast venligst din e-mail."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Nyhedsbrev"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "WordPress guides og plugin-opdateringer, cirka en gang om m\u00e5neden."
+            ],
+            "Name (optional)": [
+                "Navn (valgfrit)"
             ],
             "Subscribing": [
                 "Abonnerer"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "Firma logo"
             ],
-            "Tab content not found": [
-                "Faneblad indhold ikke fundet"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Indstillinger gemt, men ikke den tilpassede knap: den har brug for en etikette og en gyldig URL."
             ],
             "Settings saved successfully!": [
                 "Indstillinger gemt med succes!"
+            ],
+            "Tab content not found": [
+                "Faneblad indhold ikke fundet"
             ],
             "Loading\u2026": [
                 "Indl\u00e6ser\u2026"

@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:27+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Jednostavni dru\u0161tveni dugmadi"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Koje stranice su izgubile saobra\u0107aj ove nedelje?"
+            ],
+            "Where do my buyers come from?": [
+                "Odakle dolaze moji kupci?"
+            ],
+            "Which posts gained the most views?": [
+                "Koji postovi su dobili najvi\u0161e pregleda?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Kako je moj sajt pro\u0161ao u poslednjih 7 dana?"
+            ],
+            "Analytify MCP announcement": [
+                "Obave\u0161tenje o Analytify MCP"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NOVO"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Jednostavno pitajte svoj Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Primer pitanja: Koje stranice su izgubile saobra\u0107aj ove nedelje?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Radi sa Claude, ChatGPT i drugim AI aplikacijama"
+            ],
+            "In Your AI App": [
+                "U va\u0161oj AI aplikaciji"
+            ],
+            "See How It Works": [
+                "Pogledajte kako to funkcioni\u0161e"
+            ],
+            "(opens in a new tab)": [
+                "(otvara se u novoj kartici)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Zatvori obave\u0161tenje o Analytify MCP"
             ],
             "Post Type Settings": [
                 "Postavke tipa objave"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "Email"
-            ],
-            "Name": [
-                "Ime"
             ],
             "Recommended Plugins": [
                 "Preporu\u010deni dodaci"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Kliknite ovde da aktivirate Pro"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Primer: 3 stranice su opale, ve\u0107inom sa Google organskog. Najve\u0107i pad je na va\u0161oj stranici sa cenama."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Primer: Organska pretraga donosi najvi\u0161e kupovina, a zatim e-mail."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Primer: Va\u0161 najbolji post ovog meseca vi\u0161e nego udvostru\u010dio je svoje preglede."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Primer: Posete su porasle, ve\u0107ina novih \u010ditalaca je do\u0161la sa Google-a, a mobilni je najbr\u017ee rastao."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Pitajte svoj Google Analytics bilo \u0161ta, na obi\u010dnom engleskom."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP odgovara"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT i druge AI aplikacije"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Radi sa vrhunskim AI aplikacijama \u00b7 Nema instalacije"
+            ],
+            "See What You Can Ask": [
+                "Pogledajte \u0161ta mo\u017eete pitati"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro od $8.25\/mese\u010dno, napla\u0107uje se godi\u0161nje"
+            ],
             "Please enter your email.": [
                 "Molimo unesite svoju email adresu."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Bilten"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "WordPress vodi\u010di i a\u017euriranja dodataka, otprilike jednom mese\u010dno."
+            ],
+            "Name (optional)": [
+                "Ime (opciono)"
             ],
             "Subscribing": [
                 "Pretpla\u0107ivanje"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "Logo kompanije"
             ],
-            "Tab content not found": [
-                "Sadr\u017eaj taba nije prona\u0111en"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Pode\u0161avanja su sa\u010duvana, ali ne i prilago\u0111eni dugme: potrebno je oznaka i va\u017ee\u0107i URL."
             ],
             "Settings saved successfully!": [
                 "Pode\u0161avanja su uspe\u0161no sa\u010duvana!"
+            ],
+            "Tab content not found": [
+                "Sadr\u017eaj taba nije prona\u0111en"
             ],
             "Loading\u2026": [
                 "U\u010ditavanje\u2026"

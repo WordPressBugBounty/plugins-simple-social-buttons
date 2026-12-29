@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:20+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/blocks.editor.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,9 @@
             },
             "Click to post": [
                 "Paspauskite, kad paskelbtum\u0117te"
+            ],
+            "Enter your content ...": [
+                "\u012eveskite savo turin\u012f ..."
             ],
             "Theme": [
                 "Tema"
@@ -52,8 +55,14 @@
             "\n Twitter username from SSB Settings Advanced tab will be appended to the end of the Tweet with the text \u201cvia @username\u201d.": [
                 "Twitter vartotojo vardas i\u0161 SSB nustatym\u0173 I\u0161pl\u0117stinis skirtukas bus prid\u0117tas prie Tweet pabaigos su tekstu \u201cper @username\u201d."
             ],
-            "Enter your content ...": [
-                "\u012eveskite savo turin\u012f ..."
+            "Align Left": [
+                "Lygiuoti kair\u0117je"
+            ],
+            "Align Center": [
+                "Lygiuoti centre"
+            ],
+            "Align Right": [
+                "Lygiuoti de\u0161in\u0117je"
             ],
             "Configuration": [
                 "Konfig\u016bracija"
@@ -69,15 +78,6 @@
             ],
             "Order": [
                 "Tvarka"
-            ],
-            "Align Left": [
-                "Lygiuoti kair\u0117je"
-            ],
-            "Align Center": [
-                "Lygiuoti centre"
-            ],
-            "Align Right": [
-                "Lygiuoti de\u0161in\u0117je"
             ]
         }
     }

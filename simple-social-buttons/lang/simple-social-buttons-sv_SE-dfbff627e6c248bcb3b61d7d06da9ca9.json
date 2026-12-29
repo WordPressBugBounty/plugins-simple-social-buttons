@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:29+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Enkla sociala knappar"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Vilka sidor f\u00f6rlorade trafik denna vecka?"
+            ],
+            "Where do my buyers come from?": [
+                "Varifr\u00e5n kommer mina k\u00f6pare?"
+            ],
+            "Which posts gained the most views?": [
+                "Vilka inl\u00e4gg fick flest visningar?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Hur gick det f\u00f6r min webbplats de senaste 7 dagarna?"
+            ],
+            "Analytify MCP announcement": [
+                "Analytify MCP meddelande"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NY"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Fr\u00e5ga bara din Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Exempel p\u00e5 fr\u00e5ga: Vilka sidor f\u00f6rlorade trafik denna vecka?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Fungerar med Claude, ChatGPT och andra AI-appar"
+            ],
+            "In Your AI App": [
+                "I din AI-app"
+            ],
+            "See How It Works": [
+                "Se hur det fungerar"
+            ],
+            "(opens in a new tab)": [
+                "(\u00f6ppnas i en ny flik)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Avvisa Analytify MCP meddelande"
             ],
             "Post Type Settings": [
                 "Inst\u00e4llningar f\u00f6r inl\u00e4ggstyp"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "E-post"
-            ],
-            "Name": [
-                "Namn"
             ],
             "Recommended Plugins": [
                 "Rekommenderade plugins"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Klicka h\u00e4r f\u00f6r att aktivera Pro"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Exempel: 3 sidor tappade, mest fr\u00e5n Google organisk. St\u00f6rsta fallet \u00e4r p\u00e5 din prissida."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Exempel: Organisk s\u00f6kning ger flest k\u00f6p, f\u00f6ljt av e-post."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Exempel: Ditt b\u00e4sta inl\u00e4gg denna m\u00e5nad mer \u00e4n f\u00f6rdubblade sina visningar."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Exempel: Bes\u00f6k \u00f6kar, de flesta nya l\u00e4sare kom fr\u00e5n Google, och mobilt v\u00e4xte snabbast."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Fr\u00e5ga Google Analytics vad som helst, p\u00e5 enkel engelska."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP svarar"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT och andra AI-appar"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Fungerar med topp-AI-appar \u00b7 Ingen installation"
+            ],
+            "See What You Can Ask": [
+                "Se vad du kan fr\u00e5ga"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro fr\u00e5n 8,25 $\/m\u00e5nad, faktureras \u00e5rligen"
+            ],
             "Please enter your email.": [
                 "V\u00e4nligen ange din e-postadress."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Nyhetsbrev"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "WordPress-guider och plugin-uppdateringar, ungef\u00e4r en g\u00e5ng i m\u00e5naden."
+            ],
+            "Name (optional)": [
+                "Namn (valfritt)"
             ],
             "Subscribing": [
                 "Prenumererar"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "F\u00f6retagslogotyp"
             ],
-            "Tab content not found": [
-                "Flikens inneh\u00e5ll hittades inte"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Inst\u00e4llningar sparade, men inte den anpassade knappen: den beh\u00f6ver en etikett och en giltig URL."
             ],
             "Settings saved successfully!": [
                 "Inst\u00e4llningar sparades framg\u00e5ngsrikt!"
+            ],
+            "Tab content not found": [
+                "Flikens inneh\u00e5ll hittades inte"
             ],
             "Loading\u2026": [
                 "Laddar\u2026"

@@ -868,6 +868,27 @@ function ssb_is_pro_active() {
 		|| ( function_exists( 'is_plugin_active_for_network' ) && is_plugin_active_for_network( $pro_plugin ) );
 }
 
+if ( ! function_exists( 'ssb_get_analytify_mcp_url' ) ) {
+	/**
+	 * Analytify MCP landing page URL with UTM parameters.
+	 *
+	 * Single source for every Analytify MCP link (admin menu, notice, sidebar card).
+	 *
+	 * @param string $medium UTM medium: 'admin-menu', 'notice' or 'sidebar'.
+	 * @return string Unescaped URL.
+	 */
+	function ssb_get_analytify_mcp_url( $medium ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => ssb_is_pro_active() ? 'simple-social-buttons-pro' : 'simple-social-buttons-lite',
+				'utm_medium'   => sanitize_key( $medium ),
+				'utm_campaign' => 'mcp-pro-upgrade',
+			),
+			'https://analytify.io/mcp/'
+		);
+	}
+}
+
 /**
  * Remove custom button IDs from a network order when Pro is inactive.
  *

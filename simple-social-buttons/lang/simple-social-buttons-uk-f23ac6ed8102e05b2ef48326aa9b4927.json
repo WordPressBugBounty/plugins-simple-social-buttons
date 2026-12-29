@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:33+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:48+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/blocks.editor.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,9 @@
             },
             "Click to post": [
                 "\u041d\u0430\u0442\u0438\u0441\u043d\u0456\u0442\u044c, \u0449\u043e\u0431 \u043e\u043f\u0443\u0431\u043b\u0456\u043a\u0443\u0432\u0430\u0442\u0438"
+            ],
+            "Enter your content ...": [
+                "\u0412\u0432\u0435\u0434\u0456\u0442\u044c \u0432\u0430\u0448 \u043a\u043e\u043d\u0442\u0435\u043d\u0442 ..."
             ],
             "Theme": [
                 "\u0422\u0435\u043c\u0430"
@@ -52,8 +55,14 @@
             "\n Twitter username from SSB Settings Advanced tab will be appended to the end of the Tweet with the text \u201cvia @username\u201d.": [
                 "\u0406\u043c'\u044f \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430 Twitter \u0437 \u0432\u043a\u043b\u0430\u0434\u043a\u0438 \u0420\u043e\u0437\u0448\u0438\u0440\u0435\u043d\u0456 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f SSB \u0431\u0443\u0434\u0435 \u0434\u043e\u0434\u0430\u043d\u0435 \u0432 \u043a\u0456\u043d\u0435\u0446\u044c \u0422\u0432\u0456\u0442\u0443 \u0437 \u0442\u0435\u043a\u0441\u0442\u043e\u043c \u201cvia @username\u201d."
             ],
-            "Enter your content ...": [
-                "\u0412\u0432\u0435\u0434\u0456\u0442\u044c \u0432\u0430\u0448 \u043a\u043e\u043d\u0442\u0435\u043d\u0442 ..."
+            "Align Left": [
+                "\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438 \u0417\u043b\u0456\u0432\u0430"
+            ],
+            "Align Center": [
+                "\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438 \u041f\u043e \u0426\u0435\u043d\u0442\u0440\u0443"
+            ],
+            "Align Right": [
+                "\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438 \u041f\u0440\u0430\u0432\u043e\u0440\u0443\u0447"
             ],
             "Configuration": [
                 "\u041a\u043e\u043d\u0444\u0456\u0433\u0443\u0440\u0430\u0446\u0456\u044f"
@@ -69,15 +78,6 @@
             ],
             "Order": [
                 "\u041f\u043e\u0440\u044f\u0434\u043e\u043a"
-            ],
-            "Align Left": [
-                "\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438 \u0417\u043b\u0456\u0432\u0430"
-            ],
-            "Align Center": [
-                "\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438 \u041f\u043e \u0426\u0435\u043d\u0442\u0440\u0443"
-            ],
-            "Align Right": [
-                "\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438 \u041f\u0440\u0430\u0432\u043e\u0440\u0443\u0447"
             ]
         }
     }

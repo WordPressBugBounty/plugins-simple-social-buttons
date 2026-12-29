@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:25+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Jednoduch\u00e9 soci\u00e1lne tla\u010didl\u00e1"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Ktor\u00e9 str\u00e1nky stratili n\u00e1v\u0161tevnos\u0165 tento t\u00fd\u017ede\u0148?"
+            ],
+            "Where do my buyers come from?": [
+                "Odkia\u013e poch\u00e1dzaj\u00fa moji kupuj\u00faci?"
+            ],
+            "Which posts gained the most views?": [
+                "Ktor\u00e9 pr\u00edspevky z\u00edskali najviac zobrazen\u00ed?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Ako si viedla moja str\u00e1nka za posledn\u00fdch 7 dn\u00ed?"
+            ],
+            "Analytify MCP announcement": [
+                "Ozn\u00e1menie Analytify MCP"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NOV\u00c9"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Jednoducho sa op\u00fdtajte svojho Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Pr\u00edklad ot\u00e1zky: Ktor\u00e9 str\u00e1nky stratili n\u00e1v\u0161tevnos\u0165 tento t\u00fd\u017ede\u0148?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Funguje s Claude, ChatGPT a in\u00fdmi AI aplik\u00e1ciami"
+            ],
+            "In Your AI App": [
+                "Vo va\u0161ej AI aplik\u00e1cii"
+            ],
+            "See How It Works": [
+                "Pozrite sa, ako to funguje"
+            ],
+            "(opens in a new tab)": [
+                "(otvor\u00ed sa v novom okne)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Zavrie\u0165 upozornenie Analytify MCP"
             ],
             "Post Type Settings": [
                 "Nastavenia typu pr\u00edspevku"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "Email"
-            ],
-            "Name": [
-                "Meno"
             ],
             "Recommended Plugins": [
                 "Odpor\u00fa\u010dan\u00e9 pluginy"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Kliknite sem pre aktiv\u00e1ciu Pro"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Pr\u00edklad: 3 str\u00e1nky klesli, v\u00e4\u010d\u0161inou z organick\u00e9ho vyh\u013ead\u00e1vania Google. Najv\u00e4\u010d\u0161\u00ed pokles je na va\u0161ej str\u00e1nke s cenami."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Pr\u00edklad: Organick\u00e9 vyh\u013ead\u00e1vanie prin\u00e1\u0161a najviac n\u00e1kupov, nasleduje e-mail."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Pr\u00edklad: V\u00e1\u0161 najlep\u0161\u00ed pr\u00edspevok tento mesiac viac ako zdvojn\u00e1sobil svoje zobrazenia."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Pr\u00edklad: N\u00e1v\u0161tevy vzr\u00e1stli, v\u00e4\u010d\u0161ina nov\u00fdch \u010ditate\u013eov pri\u0161la z Google a mobil r\u00e1stol najr\u00fdchlej\u0161ie."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Op\u00fdtajte sa svojho Google Analytics na \u010doko\u013evek, v be\u017enej angli\u010dtine."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP odpoved\u00e1"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT a \u010fal\u0161ie aplik\u00e1cie AI"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Funguje s najlep\u0161\u00edmi aplik\u00e1ciami AI \u00b7 \u017diadna in\u0161tal\u00e1cia"
+            ],
+            "See What You Can Ask": [
+                "Pozrite sa, \u010do m\u00f4\u017eete op\u00fdta\u0165"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro od 8,25 dol\u00e1rov\/m, fakturovan\u00e9 ro\u010dne"
+            ],
             "Please enter your email.": [
                 "Zadajte pros\u00edm svoju e-mailov\u00fa adresu."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Newsletter"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "Pr\u00edru\u010dky WordPress a aktualiz\u00e1cie pluginov, asi raz mesa\u010dne."
+            ],
+            "Name (optional)": [
+                "Meno (volite\u013en\u00e9)"
             ],
             "Subscribing": [
                 "Prihl\u00e1senie"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "Logo spolo\u010dnosti"
             ],
-            "Tab content not found": [
-                "Obsah karty nen\u00e1jden\u00fd"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Nastavenia boli ulo\u017een\u00e9, ale vlastn\u00e9 tla\u010didlo nie: potrebuje \u0161t\u00edtok a platn\u00fa URL adresu."
             ],
             "Settings saved successfully!": [
                 "Nastavenia boli \u00faspe\u0161ne ulo\u017een\u00e9!"
+            ],
+            "Tab content not found": [
+                "Obsah karty nen\u00e1jden\u00fd"
             ],
             "Loading\u2026": [
                 "Na\u010d\u00edtava sa\u2026"

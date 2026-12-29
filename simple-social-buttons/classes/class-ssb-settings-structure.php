@@ -818,14 +818,13 @@ if ( ! class_exists( 'Ssb_Settings_Structure' ) ) :
 			?>
 	</a>
 
+			<?php
+			$ssb_docs_url = class_exists( 'Simple_Social_Buttons_Pro' )
+			? 'https://simplesocialbuttons.com/documentation/?utm_source=simple-social-buttons-pro&utm_medium=top-banner&utm_campaign=user-guide&utm_content=Documentation+CTA'
+			: 'https://simplesocialbuttons.com/documentation/?utm_source=simple-social-buttons-lite&utm_medium=top-banner&utm_campaign=pro-upgrade';
+			?>
 	<a
-		href="<?php
-		echo esc_url(
-			class_exists( 'Simple_Social_Buttons_Pro' )
-				? 'https://simplesocialbuttons.com/documentation/?utm_source=simple-social-buttons-pro&utm_medium=top-banner&utm_campaign=user-guide&utm_content=Documentation+CTA'
-				: 'https://simplesocialbuttons.com/documentation/?utm_source=simple-social-buttons-lite&utm_medium=top-banner&utm_campaign=pro-upgrade'
-		);
-		?>"
+		href="<?php echo esc_url( $ssb_docs_url ); ?>"
 		target="_blank"
 		rel="noopener noreferrer"
 		class="ssb-doc-button"
@@ -910,7 +909,8 @@ if ( ! class_exists( 'Ssb_Settings_Structure' ) ) :
 					),
 					'<strong>',
 					'</strong>',
-					'<a href="https://wpbrigade.com/?utm_source=simple-social-buttons-lite&utm_medium=link-header&utm_campaign=pro-upgrade">',
+					'<a href="https://wpbrigade.com/?utm_source=simple-social-buttons-lite&utm_medium=link-header&utm_campaign=pro-upgrade"'
+						. ' target="_blank" rel="noopener noreferrer">',
 					'</a>',
 					'</strong>'
 				)

@@ -14,10 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $ssb_settings_api = new Ssb_Settings_Structure();
 echo '<div class="wrap">';
-if ( class_exists( 'Ssb_Pro_React_Admin' ) || ! class_exists( 'Simple_Social_Buttons_Pro' ) ) {
-	Ssb_Settings_Structure::ssb_banner_content();
-}
-echo '</div>';
+$GLOBALS['ssb_react_admin']->ssb_render_banner(); // Already printed above the notices, unless in_admin_header was cleared.
 
 // Enqueue necessary scripts and styles for React component.
 wp_enqueue_script( 'ssb-import-export-react', plugins_url( '../build/import-export.js', __FILE__ ), array( 'wp-element', 'wp-i18n' ), SSB_VERSION, true );
@@ -37,8 +34,9 @@ wp_localize_script(
 );
 ?>
 
-<!-- React Root Element -->
+<!-- React Root Element: inside the wrap so the sticky header can stay pinned while scrolling. -->
 <div id="ssb-import-export-root"></div>
+</div>
 
 <script>
 	/**

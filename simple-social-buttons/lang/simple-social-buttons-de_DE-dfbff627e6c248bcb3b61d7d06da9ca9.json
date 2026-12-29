@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:14+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Einfache soziale Schaltfl\u00e4chen"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Welche Seiten haben diese Woche Traffic verloren?"
+            ],
+            "Where do my buyers come from?": [
+                "Woher kommen meine K\u00e4ufer?"
+            ],
+            "Which posts gained the most views?": [
+                "Welche Beitr\u00e4ge haben die meisten Aufrufe erhalten?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Wie hat sich meine Seite in den letzten 7 Tagen geschlagen?"
+            ],
+            "Analytify MCP announcement": [
+                "Analytify MCP-Ank\u00fcndigung"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NEU"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Fragen Sie einfach Ihre Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Beispielfrage: Welche Seiten haben diese Woche Traffic verloren?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Funktioniert mit Claude, ChatGPT und anderen KI-Apps"
+            ],
+            "In Your AI App": [
+                "In Ihrer KI-App"
+            ],
+            "See How It Works": [
+                "Sehen Sie, wie es funktioniert"
+            ],
+            "(opens in a new tab)": [
+                "(\u00f6ffnet in einem neuen Tab)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Analytify MCP-Benachrichtigung schlie\u00dfen"
             ],
             "Post Type Settings": [
                 "Einstellungen f\u00fcr den Beitragstyp"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "E-Mail"
-            ],
-            "Name": [
-                "Name"
             ],
             "Recommended Plugins": [
                 "Empfohlene Plugins"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Klicken Sie hier, um Pro zu aktivieren"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Beispiel: 3 Seiten sind gefallen, haupts\u00e4chlich von Google organisch. Der gr\u00f6\u00dfte R\u00fcckgang ist auf Ihrer Preisseite."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Beispiel: Organische Suche bringt die meisten K\u00e4ufe, gefolgt von E-Mail."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Beispiel: Ihr Top-Beitrag hat in diesem Monat seine Aufrufe mehr als verdoppelt."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Beispiel: Die Besuche sind gestiegen, die meisten neuen Leser kamen von Google, und mobil wuchs am schnellsten."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Fragen Sie Google Analytics alles, in einfachem Englisch."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP antwortet"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT und andere KI-Apps"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Funktioniert mit den besten KI-Apps \u00b7 Keine Installation"
+            ],
+            "See What You Can Ask": [
+                "Sehen Sie, was Sie fragen k\u00f6nnen"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro ab 8,25 $\/Monat, j\u00e4hrlich abgerechnet"
+            ],
             "Please enter your email.": [
                 "Bitte geben Sie Ihre E-Mail-Adresse ein."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Newsletter"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "WordPress-Anleitungen und Plugin-Updates, etwa einmal im Monat."
+            ],
+            "Name (optional)": [
+                "Name (optional)"
             ],
             "Subscribing": [
                 "Abonnieren"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "Firmenlogo"
             ],
-            "Tab content not found": [
-                "Tab-Inhalt nicht gefunden"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Einstellungen gespeichert, aber nicht die benutzerdefinierte Schaltfl\u00e4che: sie ben\u00f6tigt ein Label und eine g\u00fcltige URL."
             ],
             "Settings saved successfully!": [
                 "Einstellungen erfolgreich gespeichert!"
+            ],
+            "Tab content not found": [
+                "Tab-Inhalt nicht gefunden"
             ],
             "Loading\u2026": [
                 "Wird geladen\u2026"

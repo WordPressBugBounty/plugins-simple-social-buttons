@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:21+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Eenvoudige Sociale Knoppen"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "Welke pagina's hebben deze week verkeer verloren?"
+            ],
+            "Where do my buyers come from?": [
+                "Waar komen mijn kopers vandaan?"
+            ],
+            "Which posts gained the most views?": [
+                "Welke berichten hebben de meeste weergaven gekregen?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Hoe heeft mijn site het gedaan in de afgelopen 7 dagen?"
+            ],
+            "Analytify MCP announcement": [
+                "Analytify MCP aankondiging"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NIEUW"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Vraag gewoon je Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Voorbeeldvraag: Welke pagina's hebben deze week verkeer verloren?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Werkt met Claude, ChatGPT en andere AI-apps"
+            ],
+            "In Your AI App": [
+                "In jouw AI-app"
+            ],
+            "See How It Works": [
+                "Bekijk hoe het werkt"
+            ],
+            "(opens in a new tab)": [
+                "(opent in een nieuw tabblad)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Verwijder Analytify MCP kennisgeving"
             ],
             "Post Type Settings": [
                 "Instellingen voor berichttype"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "E-mail"
-            ],
-            "Name": [
-                "Naam"
             ],
             "Recommended Plugins": [
                 "Aanbevolen Plugins"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Klik hier om Pro te activeren"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Voorbeeld: 3 pagina's zijn gedaald, voornamelijk vanuit Google organisch. De grootste daling is op je prijspagina."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Voorbeeld: Organisch zoeken levert de meeste aankopen op, gevolgd door e-mail."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Voorbeeld: Je beste bericht deze maand heeft zijn weergaven meer dan verdubbeld."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Voorbeeld: Bezoeken zijn gestegen, de meeste nieuwe lezers kwamen van Google, en mobiel groeide het snelst."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Vraag je Google Analytics alles, in gewone Engels."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP beantwoordt"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT en andere AI-apps"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Werkt met de beste AI-apps \u00b7 Geen installatie"
+            ],
+            "See What You Can Ask": [
+                "Zie wat je kunt vragen"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro vanaf $8,25\/maand, jaarlijks gefactureerd"
+            ],
             "Please enter your email.": [
                 "Voer uw e-mailadres in."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Nieuwsbrief"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "WordPress-gidsen en plugin-updates, ongeveer eens per maand."
+            ],
+            "Name (optional)": [
+                "Naam (optioneel)"
             ],
             "Subscribing": [
                 "Abonneren"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "Bedrijfslogo"
             ],
-            "Tab content not found": [
-                "Tabbladinhoud niet gevonden"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Instellingen opgeslagen, maar de aangepaste knop niet: deze heeft een label en een geldige URL nodig."
             ],
             "Settings saved successfully!": [
                 "Instellingen succesvol opgeslagen!"
+            ],
+            "Tab content not found": [
+                "Tabbladinhoud niet gevonden"
             ],
             "Loading\u2026": [
                 "Laden\u2026"

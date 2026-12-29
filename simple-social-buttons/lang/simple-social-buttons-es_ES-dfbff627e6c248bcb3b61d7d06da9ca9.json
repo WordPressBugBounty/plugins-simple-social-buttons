@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:16+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "build\/index.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,51 @@
             },
             "Simple Social Buttons": [
                 "Botones Sociales Simples"
+            ],
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Which pages lost traffic this week?": [
+                "\u00bfQu\u00e9 p\u00e1ginas perdieron tr\u00e1fico esta semana?"
+            ],
+            "Where do my buyers come from?": [
+                "\u00bfDe d\u00f3nde vienen mis compradores?"
+            ],
+            "Which posts gained the most views?": [
+                "\u00bfQu\u00e9 publicaciones ganaron m\u00e1s vistas?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "\u00bfC\u00f3mo le fue a mi sitio en los \u00faltimos 7 d\u00edas?"
+            ],
+            "Analytify MCP announcement": [
+                "Anuncio de Analytify MCP"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NUEVO"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Solo Pregunta a Tu Google Analytics:"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Pregunta de ejemplo: \u00bfQu\u00e9 p\u00e1ginas perdieron tr\u00e1fico esta semana?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Funciona con Claude, ChatGPT y otras aplicaciones de IA"
+            ],
+            "In Your AI App": [
+                "En Tu Aplicaci\u00f3n de IA"
+            ],
+            "See How It Works": [
+                "Ver C\u00f3mo Funciona"
+            ],
+            "(opens in a new tab)": [
+                "(se abre en una nueva pesta\u00f1a)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Descartar aviso de Analytify MCP"
             ],
             "Post Type Settings": [
                 "Configuraciones de tipo de publicaci\u00f3n"
@@ -30,9 +75,6 @@
             ],
             "Email": [
                 "Correo Electr\u00f3nico"
-            ],
-            "Name": [
-                "Nombre"
             ],
             "Recommended Plugins": [
                 "Plugins Recomendados"
@@ -496,6 +538,36 @@
             "Click here to Activate Pro": [
                 "Haz clic aqu\u00ed para activar Pro"
             ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Ejemplo: 3 p\u00e1ginas cayeron, principalmente de Google org\u00e1nico. La mayor ca\u00edda est\u00e1 en tu p\u00e1gina de precios."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Ejemplo: La b\u00fasqueda org\u00e1nica trae m\u00e1s compras, seguida de email."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Ejemplo: Tu publicaci\u00f3n m\u00e1s popular este mes m\u00e1s que duplic\u00f3 sus vistas."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Ejemplo: Las visitas han aumentado, la mayor\u00eda de los nuevos lectores vinieron de Google, y el m\u00f3vil creci\u00f3 m\u00e1s r\u00e1pido."
+            ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Preg\u00fantale a Google Analytics lo que quieras, en ingl\u00e9s sencillo."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP est\u00e1 respondiendo"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT y otras aplicaciones de IA"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Funciona con las mejores aplicaciones de IA \u00b7 Sin instalaci\u00f3n"
+            ],
+            "See What You Can Ask": [
+                "Ve lo que puedes preguntar"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro desde 8,25 \u20ac\/mes, facturado anualmente"
+            ],
             "Please enter your email.": [
                 "Por favor, introduce tu correo electr\u00f3nico."
             ],
@@ -513,6 +585,12 @@
             ],
             "Newsletter": [
                 "Bolet\u00edn"
+            ],
+            "WordPress guides and plugin updates, about once a month.": [
+                "Gu\u00edas de WordPress y actualizaciones de plugins, aproximadamente una vez al mes."
+            ],
+            "Name (optional)": [
+                "Nombre (opcional)"
             ],
             "Subscribing": [
                 "Suscribi\u00e9ndose"
@@ -604,11 +682,14 @@
             "Company logo": [
                 "Logo de la empresa"
             ],
-            "Tab content not found": [
-                "Contenido de la pesta\u00f1a no encontrado"
+            "Settings saved, but not the custom button: it needs a label and a valid URL.": [
+                "Configuraciones guardadas, pero no el bot\u00f3n personalizado: necesita una etiqueta y una URL v\u00e1lida."
             ],
             "Settings saved successfully!": [
                 "\u00a1Configuraciones guardadas con \u00e9xito!"
+            ],
+            "Tab content not found": [
+                "Contenido de la pesta\u00f1a no encontrado"
             ],
             "Loading\u2026": [
                 "Cargando\u2026"

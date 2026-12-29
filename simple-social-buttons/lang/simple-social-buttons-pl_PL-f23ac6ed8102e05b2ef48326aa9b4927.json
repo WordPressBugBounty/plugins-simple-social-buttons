@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:23+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/blocks.editor.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,9 @@
             },
             "Click to post": [
                 "Kliknij, aby opublikowa\u0107"
+            ],
+            "Enter your content ...": [
+                "Wprowad\u017a swoj\u0105 tre\u015b\u0107 ..."
             ],
             "Theme": [
                 "Motyw"
@@ -52,8 +55,14 @@
             "\n Twitter username from SSB Settings Advanced tab will be appended to the end of the Tweet with the text \u201cvia @username\u201d.": [
                 "\n Nazwa u\u017cytkownika Twittera z zaawansowanej zak\u0142adki ustawie\u0144 SSB zostanie dodana na ko\u0144cu tweeta z tekstem \u201evia @nazwa_u\u017cytkownika\u201d."
             ],
-            "Enter your content ...": [
-                "Wprowad\u017a swoj\u0105 tre\u015b\u0107 ..."
+            "Align Left": [
+                "Wyr\u00f3wnaj do lewej"
+            ],
+            "Align Center": [
+                "Wyr\u00f3wnaj do \u015brodka"
+            ],
+            "Align Right": [
+                "Wyr\u00f3wnaj do prawej"
             ],
             "Configuration": [
                 "Konfiguracja"
@@ -69,15 +78,6 @@
             ],
             "Order": [
                 "Kolejno\u015b\u0107"
-            ],
-            "Align Left": [
-                "Wyr\u00f3wnaj do lewej"
-            ],
-            "Align Center": [
-                "Wyr\u00f3wnaj do \u015brodka"
-            ],
-            "Align Right": [
-                "Wyr\u00f3wnaj do prawej"
             ]
         }
     }

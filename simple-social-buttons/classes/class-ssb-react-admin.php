@@ -1,5 +1,19 @@
 <?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 
+require_once __DIR__ . '/wpbrigade-analytify-mcp-coordinator.php';
+
+// Analytify MCP notice: one plugin shows it (see wpbrigade-analytify-mcp-coordinator.php).
+add_filter(
+	'wpbrigade_analytify_mcp_notice_candidates',
+	function ( $candidates ) {
+		$candidates['simple-social-buttons'] = array(
+			'priority'     => 30,
+			'dismiss_meta' => 'ssb_mcp_notice_dismissed',
+		);
+		return $candidates;
+	}
+);
+
 /**
  * Simple Social Buttons React Admin Interface
  *
@@ -89,6 +103,9 @@ class Ssb_React_Admin {
 		add_action( 'wp_ajax_ssb_get_settings', array( $this, 'ssb_get_settings' ) );
 		add_action( 'wp_ajax_ssb_save_settings', array( $this, 'ssb_save_settings' ) );
 		add_action( 'admin_menu', array( $this, 'ssb_add_react_menu' ), 5 );
+		add_action( 'admin_init', array( $this, 'ssb_mcp_notice_dismiss' ), 5 );
+		add_action( 'wp_ajax_ssb_mcp_notice_dismiss', array( $this, 'ssb_mcp_notice_ajax_dismiss' ) );
+		add_action( 'current_screen', array( $this, 'ssb_mcp_maybe_show_everywhere' ) );
 
 		// Keep the cached plugin version data (PERF-2) fresh across updates/activations.
 		add_action( 'upgrader_process_complete', array( $this, 'ssb_clear_plugin_version_cache' ) );
@@ -233,7 +250,7 @@ class Ssb_React_Admin {
 	 * @version 7.0.1
 	 */
 	private function ssb_add_main_menu_page() {
-		add_menu_page(
+		$page_hook = add_menu_page(
 			'Simple Social Buttons',
 			'Social Buttons',
 			'activate_plugins',
@@ -242,6 +259,41 @@ class Ssb_React_Admin {
 			ssb_get_admin_menu_icon(),
 			100
 		);
+
+		add_action( 'load-' . $page_hook, array( $this, 'ssb_show_banner_above_notices' ) );
+	}
+
+	/**
+	 * Print the plugin header before all notices on the settings, Help and Import / Export screens.
+	 *
+	 * The admin_notices are removed on the settings screen (see ssb_skip_notices()), so other plugins
+	 * print their notice in in_admin_header instead, above the page content.
+	 *
+	 * @return void
+	 *
+	 * @since 7.3.1
+	 */
+	public function ssb_show_banner_above_notices() {
+		add_action( 'in_admin_header', array( $this, 'ssb_render_banner' ), PHP_INT_MIN );
+	}
+
+	/**
+	 * Print the plugin header, once per page.
+	 *
+	 * @return void
+	 *
+	 * @since 7.3.1
+	 */
+	public function ssb_render_banner() {
+		static $printed = false;
+
+		if ( $printed || ( class_exists( 'Simple_Social_Buttons_Pro' ) && ! class_exists( 'Ssb_Pro_React_Admin' ) ) ) {
+			return;
+		}
+
+		$printed = true;
+
+		Ssb_Settings_Structure::ssb_banner_content();
 	}
 
 	/**
@@ -262,8 +314,10 @@ class Ssb_React_Admin {
 			array( $this, 'ssb_render_react_admin' )
 		);
 
+		$this->ssb_add_mcp_submenu();
+
 		// Help submenu.
-		add_submenu_page(
+		$help_hook = add_submenu_page(
 			'simple-social-buttons',
 			__( 'Help', 'simple-social-buttons' ),
 			__( 'Help', 'simple-social-buttons' ),
@@ -273,7 +327,7 @@ class Ssb_React_Admin {
 		);
 
 		// Import/Export submenu.
-		add_submenu_page(
+		$import_export_hook = add_submenu_page(
 			'simple-social-buttons',
 			__( 'Import and export settings', 'simple-social-buttons' ),
 			__( 'Import / Export', 'simple-social-buttons' ),
@@ -282,12 +336,257 @@ class Ssb_React_Admin {
 			array( $this, 'ssb_import_export_page' )
 		);
 
+		// Same header position as on the settings screen: above the notices, never below the page.
+		foreach ( array_filter( array( $help_hook, $import_export_hook ) ) as $page_hook ) {
+			add_action( 'load-' . $page_hook, array( $this, 'ssb_show_banner_above_notices' ) );
+		}
+
 		// Pro submenu if Pro is active.
 		if ( class_exists( 'Simple_Social_Buttons_Pro' ) ) {
 			do_action( 'ssb_add_pro_submenu' );
 		} else {
 			$this->ssb_add_upgrade_submenu();
 		}
+	}
+
+	/**
+	 * Add the Analytify MCP submenu (external link, opened in a new tab by script).
+	 *
+	 * @return void
+	 */
+	private function ssb_add_mcp_submenu() {
+		add_submenu_page(
+			'simple-social-buttons',
+			__( 'Analytify MCP', 'simple-social-buttons' ),
+			esc_html__( 'Analytify MCP', 'simple-social-buttons' ) . '<sup class="ssb-mcp-new-tag">' . esc_html__( 'New', 'simple-social-buttons' ) . '</sup>',
+			'manage_options',
+			ssb_get_analytify_mcp_url( 'admin-menu' )
+		);
+	}
+
+	/**
+	 * Dismiss the Analytify MCP notice for the current user.
+	 *
+	 * @return void
+	 */
+	public function ssb_mcp_notice_dismiss() {
+		if ( ! isset( $_GET['ssb_mcp_notice_dismiss'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce checked below.
+			return;
+		}
+
+		check_admin_referer( 'ssb-mcp-notice' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		update_user_meta( get_current_user_id(), 'ssb_mcp_notice_dismissed', time() );
+
+		wp_safe_redirect( remove_query_arg( array( 'ssb_mcp_notice_dismiss', '_wpnonce' ) ) );
+		exit;
+	}
+
+	/**
+	 * Whether the Analytify MCP notice should be displayed to the current user.
+	 *
+	 * @return bool
+	 */
+	public static function ssb_mcp_show_notice() {
+		return current_user_can( 'manage_options' )
+			&& ! get_user_meta( get_current_user_id(), 'ssb_mcp_notice_dismissed', true )
+			&& 'simple-social-buttons' === wpbrigade_analytify_mcp_notice_owner();
+	}
+
+	/**
+	 * Dismiss the Analytify MCP notice for the current user (Ajax, from the × of the notice).
+	 *
+	 * @return void
+	 */
+	public function ssb_mcp_notice_ajax_dismiss() {
+		check_ajax_referer( 'ssb-mcp-notice' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		update_user_meta( get_current_user_id(), 'ssb_mcp_notice_dismissed', time() );
+
+		wp_send_json_success();
+	}
+
+	/**
+	 * Show the Analytify MCP notice at the top of every other admin page as well.
+	 *
+	 * Runs once per admin page, before anything is enqueued or printed. Nothing more is
+	 * hooked, enqueued or printed unless SSB is the plugin that shows the notice
+	 * (see wpbrigade-analytify-mcp-coordinator.php) and the user has not dismissed it.
+	 *
+	 * @param WP_Screen $screen Current admin screen.
+	 * @return void
+	 */
+	public function ssb_mcp_maybe_show_everywhere( $screen ) {
+		if ( ! $screen instanceof WP_Screen || is_network_admin() || is_user_admin() || ( defined( 'IFRAME_REQUEST' ) && IFRAME_REQUEST ) ) {
+			return;
+		}
+
+		// The settings screen prints its own (React) copy; the block editor has no room for it.
+		if (
+			'toplevel_page_simple-social-buttons' === $screen->id
+			|| $screen->is_block_editor()
+			|| ( function_exists( 'wpbrigade_analytify_mcp_notice_skip_page' ) && wpbrigade_analytify_mcp_notice_skip_page() )
+			|| ! self::ssb_mcp_show_notice()
+		) {
+			return;
+		}
+
+		// First among the admin notices, below Screen Options. Screens that strip admin_notices
+		// (SSB, for one) still get it: the last in_admin_header callback prints it there instead.
+		add_action( 'admin_notices', array( __CLASS__, 'ssb_render_mcp_global_notice' ), 1 );
+		add_action(
+			'in_admin_header',
+			static function () {
+				if ( ! has_action( 'admin_notices', array( __CLASS__, 'ssb_render_mcp_global_notice' ) ) ) {
+					call_user_func( array( __CLASS__, 'ssb_render_mcp_global_notice' ) );
+				}
+			},
+			PHP_INT_MAX
+		);
+		add_action(
+			'admin_enqueue_scripts',
+			function () {
+				self::ssb_enqueue_mcp_notice_assets( true );
+			}
+		);
+	}
+
+	/**
+	 * Analytify MCP notice styles, and the script of the PHP copy (the React copy animates itself).
+	 *
+	 * @param bool $with_script Whether to enqueue the typing and dismissal script.
+	 * @return void
+	 */
+	public static function ssb_enqueue_mcp_notice_assets( $with_script ) {
+		$suffix = ssb_asset_min_suffix();
+
+		wp_enqueue_style( 'ssb-mcp-notice', SSB_PLUGIN_URL . 'assets/css/analytify-mcp-notice' . $suffix . '.css', array(), SSB_VERSION );
+
+		if ( $with_script ) {
+			wp_enqueue_script( 'ssb-mcp-notice', SSB_PLUGIN_URL . 'assets/js/analytify-mcp-notice' . $suffix . '.js', array(), SSB_VERSION, true );
+		}
+	}
+
+	/**
+	 * Arrow icon of the Analytify MCP notice.
+	 *
+	 * @param string $class_name Class of the icon, if any.
+	 * @return void
+	 */
+	private static function ssb_render_mcp_arrow( $class_name = '' ) {
+		$path = 'M5.38423 0.417969L7.75308 2.77566C8.49996 3.52254 8.86782 3.89041 8.86782 4.35303C8.86782 4.81565 8.49996 5.18909 7.75308 5.9304L5.38981 8.29924'
+			. 'M0.41803 4.3586H8.68946';
+		?>
+		<svg<?php echo $class_name ? ' class="' . esc_attr( $class_name ) . '"' : ''; ?> width="14" height="13.1" viewBox="0 0 9.3 8.72" fill="none"
+			xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+			<path d="<?php echo esc_attr( $path ); ?>" stroke="currentColor" stroke-width="0.836061" stroke-linecap="round" stroke-linejoin="round"/>
+		</svg>
+		<?php
+	}
+
+	/**
+	 * Analytify MCP notice at the top of every other admin page, below the admin bar.
+	 *
+	 * Same markup as the React copy (src/components/SsbMcpNotice.jsx); assets/js/analytify-mcp-notice.js types the questions.
+	 *
+	 * @return void
+	 */
+	public static function ssb_render_mcp_global_notice() {
+		$images_url  = SSB_PLUGIN_URL . 'assets/images/mcp/';
+		$questions   = array(
+			__( 'Which pages lost traffic this week?', 'simple-social-buttons' ),
+			__( 'Where do my buyers come from?', 'simple-social-buttons' ),
+			__( 'Which posts gained the most views?', 'simple-social-buttons' ),
+			__( 'How did my site do in the last 7 days?', 'simple-social-buttons' ),
+		);
+		$dismiss_url = wp_nonce_url( add_query_arg( 'ssb_mcp_notice_dismiss', '1' ), 'ssb-mcp-notice' );
+		?>
+		<div class="ssb-mcp-notice-global" data-mcp-notice-box="ssb">
+			<div class="ssb-mcp-notice-box">
+				<section class="ssb-mcp-notice" aria-label="<?php esc_attr_e( 'Analytify MCP announcement', 'simple-social-buttons' ); ?>"
+					data-ssb-mcp-notice data-mcp-dismiss-action="ssb_mcp_notice_dismiss">
+					<span class="ssb-mcp-notice__logo">
+						<img src="<?php echo esc_url( $images_url . 'analytify-icon.svg' ); ?>" width="34" height="34"
+							alt="<?php esc_attr_e( 'Analytify', 'simple-social-buttons' ); ?>">
+						<span class="ssb-mcp-notice__logo-badge" aria-hidden="true">MCP</span>
+					</span>
+					<?php
+					// No whitespace between the parts of the line: the React copy has none.
+					echo '<p class="ssb-mcp-notice__text">'
+						. '<span class="ssb-mcp-notice__pill">' . esc_html__( 'NEW', 'simple-social-buttons' ) . '</span>'
+						. '<strong>' . esc_html__( 'Analytify MCP', 'simple-social-buttons' ) . '</strong>'
+						. '<span class="ssb-mcp-notice__divider" aria-hidden="true"></span>'
+						. '<span class="ssb-mcp-notice__tagline">' . esc_html__( 'Just Ask Your Google Analytics:', 'simple-social-buttons' ) . '</span>'
+						. '</p>';
+					?>
+					<span class="ssb-mcp-notice__field" aria-hidden="true">
+						<?php
+						echo '<span class="ssb-mcp-notice__typed"><span data-mcp-typed>' . esc_html( $questions[0] ) . '</span>'
+							. '<span class="ssb-mcp-notice__caret" data-mcp-caret>&#9613;</span></span>';
+						?>
+						<?php foreach ( $questions as $question ) : ?>
+							<span class="ssb-mcp-notice__prompt" data-mcp-prompt><?php echo esc_html( $question ); ?></span>
+						<?php endforeach; ?>
+						<span class="ssb-mcp-notice__send"><?php self::ssb_render_mcp_arrow( 'ssb-mcp-notice__send-icon' ); ?></span>
+					</span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Example question: Which pages lost traffic this week?', 'simple-social-buttons' ); ?></span>
+					<span class="ssb-mcp-notice__apps">
+						<span class="ssb-mcp-apps" role="img" aria-label="<?php esc_attr_e( 'Works with Claude, ChatGPT and other AI apps', 'simple-social-buttons' ); ?>">
+							<img src="<?php echo esc_url( $images_url . 'mcp-ai-models.png' ); ?>" alt="" width="61" height="25" decoding="async">
+						</span>
+						<span class="ssb-mcp-notice__apps-text"><?php esc_html_e( 'In Your AI App', 'simple-social-buttons' ); ?></span>
+					</span>
+					<a class="ssb-mcp-notice__link" href="<?php echo esc_url( ssb_get_analytify_mcp_url( 'notice' ) ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'See How It Works', 'simple-social-buttons' ); ?>
+						<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'simple-social-buttons' ); ?></span>
+						<?php self::ssb_render_mcp_arrow(); ?>
+					</a>
+					<a class="ssb-mcp-notice__dismiss" href="<?php echo esc_url( $dismiss_url ); ?>"
+						aria-label="<?php esc_attr_e( 'Dismiss Analytify MCP notice', 'simple-social-buttons' ); ?>">
+						<span aria-hidden="true">&times;</span>
+					</a>
+				</section>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Analytify MCP data for the React settings screen.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function ssb_get_mcp_localize_data() {
+		$show_notice = self::ssb_mcp_show_notice();
+
+		return array(
+			'sidebarUrl' => esc_url_raw( ssb_get_analytify_mcp_url( 'sidebar' ) ),
+			'imagesUrl'  => esc_url_raw( SSB_PLUGIN_URL . 'assets/images/mcp/' ),
+			'notice'     => array(
+				'show'       => $show_notice,
+				'url'        => esc_url_raw( ssb_get_analytify_mcp_url( 'notice' ) ),
+				// Built with add_query_arg (not wp_nonce_url, which HTML-encodes "&") because React sets the href.
+				'dismissUrl' => $show_notice
+					? esc_url_raw(
+						add_query_arg(
+							array(
+								'ssb_mcp_notice_dismiss' => '1',
+								'_wpnonce'               => wp_create_nonce( 'ssb-mcp-notice' ),
+							),
+							admin_url( 'admin.php?page=simple-social-buttons' )
+						)
+					)
+					: '',
+			),
+		);
 	}
 
 	/**
@@ -342,6 +641,7 @@ class Ssb_React_Admin {
 	 * @version 7.2.0
 	 */
 	public function ssb_enqueue_react_scripts( $hook ) {
+		$this->ssb_enqueue_mcp_menu_assets();
 		$this->ssb_enqueue_outside_plugin_admin_assets();
 
 		if ( ! $this->ssb_should_load_scripts( $hook ) ) {
@@ -352,6 +652,12 @@ class Ssb_React_Admin {
 		$this->ssb_enqueue_wp_dependencies();
 		$this->ssb_enqueue_main_script();
 		$this->ssb_enqueue_styles();
+
+		// The React app prints the notice; its styles have their own file, loaded only when it shows.
+		if ( 'toplevel_page_simple-social-buttons' === $hook && self::ssb_mcp_show_notice() ) {
+			self::ssb_enqueue_mcp_notice_assets( false );
+		}
+
 		wp_enqueue_media();
 		$this->ssb_localize_script();
 	}
@@ -395,6 +701,37 @@ class Ssb_React_Admin {
 			. '}};';
 
 		wp_add_inline_script( 'react-jsx-runtime', $jsx_runtime );
+	}
+
+	/**
+	 * Analytify MCP submenu badge style and new-tab behaviour on every admin page (Free and Pro).
+	 *
+	 * @return void
+	 */
+	private function ssb_enqueue_mcp_menu_assets() {
+		if ( ! $this->use_react_admin ) {
+			return;
+		}
+
+		wp_register_style( 'ssb-mcp-menu', false, array(), SSB_VERSION );
+		wp_enqueue_style( 'ssb-mcp-menu' );
+		wp_add_inline_style(
+			'ssb-mcp-menu',
+			'#toplevel_page_simple-social-buttons .ssb-mcp-new-tag{position:relative;display:inline-block;margin-inline-start:4px;padding:3px 4px;'
+			. 'border-radius:2px;background:#E33B3B;color:#fff;font-size:10px;font-weight:600;line-height:9px;text-align:center;vertical-align:middle;'
+			. 'overflow:hidden}#toplevel_page_simple-social-buttons .ssb-mcp-new-tag::before{content:"";position:absolute;top:0;left:-100%;width:100%;'
+			. 'height:100%;background:linear-gradient(120deg,rgba(255,255,255,.4),rgba(255,255,255,0));transform:skewX(-25deg);'
+			. 'animation:ssb-mcp-shine 1.5s infinite}@keyframes ssb-mcp-shine{0%{left:-100%}50%{left:50%}100%{left:100%}}'
+			. '@media (prefers-reduced-motion:reduce){#toplevel_page_simple-social-buttons .ssb-mcp-new-tag::before{animation:none}}'
+		);
+
+		wp_add_inline_script(
+			'common',
+			'(function(){function ssbMcpMenu(){'
+			. 'document.querySelectorAll(\'#toplevel_page_simple-social-buttons a[href^="https://analytify.io/mcp/"]\').forEach(function(a){'
+			. 'a.target="_blank";a.rel="noopener noreferrer";});}'
+			. 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",ssbMcpMenu);}else{ssbMcpMenu();}})();'
+		);
 	}
 
 	/**
@@ -530,6 +867,7 @@ class Ssb_React_Admin {
 				'version'       => SSB_VERSION,
 				'knownButtons'  => function_exists( 'ssb_get_known_buttons' ) ? ssb_get_known_buttons() : array(),
 				'purgeNotice'   => class_exists( 'Ssb_Admin_Bar_Purge' ) ? Ssb_Admin_Bar_Purge::get_notice_for_display() : null,
+				'mcp'           => $this->ssb_get_mcp_localize_data(),
 			)
 		);
 	}
@@ -636,7 +974,7 @@ class Ssb_React_Admin {
 		<div class="wrap ssb-admin-page">
 
 			<?php if ( class_exists( 'Ssb_Pro_React_Admin' ) || ! class_exists( 'Simple_Social_Buttons_Pro' ) ) : ?>
-				<?php Ssb_Settings_Structure::ssb_banner_content(); ?>
+				<?php $this->ssb_render_banner(); // Already printed above the notices, unless in_admin_header was cleared. ?>
 				<div id="ssb-react-admin-root"></div>
 			<?php endif; ?>
 

@@ -1,0 +1,500 @@
+/* Analytify MCP notice bar, on the SSB settings screen (React) and every other admin page (PHP). Loaded only when the notice shows. The sidebar card styles stay in src/ssb-app.css. */
+.ssb-mcp-notice__logo {
+	position: relative;
+	flex: none;
+	width: 34px;
+	height: 34px;
+}
+
+.ssb-mcp-notice__logo img {
+	display: block;
+	width: 34px;
+	height: 34px;
+	object-fit: contain;
+}
+
+.ssb-mcp-apps {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+}
+
+.ssb-mcp-apps img {
+	display: block;
+	width: 61px;
+	height: 25px;
+}
+
+.ssb-mcp-notice-box {
+	box-sizing: border-box;
+	max-width: 1200px;
+	margin: 0 auto 24px;
+	overflow: hidden;
+	border: 1px solid #c9daf8;
+	border-radius: 16px;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.ssb-mcp-notice {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 14px;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 56px;
+	padding: 9px 12px;
+	border-bottom: 2px solid #0865ff;
+	background: #e1ecff;
+	font-family: Urbanist, Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	line-height: 1.4;
+	color: #1d2327;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 42px;
+	height: 42px;
+	border: 1px solid #9cbdf6;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.ssb-mcp-notice__logo-badge {
+	position: absolute;
+	right: -6px;
+	bottom: -5px;
+	padding: 3px 5px;
+	border: 1.2px solid #fff;
+	border-radius: 3.5px;
+	background: #1d2327;
+	color: #fff;
+	font: 700 11px/1 Arial, sans-serif;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__text {
+	flex: none;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #1d2327;
+}
+
+.ssb-mcp-notice__pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 22px;
+	margin-right: 8px;
+	padding: 7px 8px;
+	border-radius: 100px;
+	background: #0865ff;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.ssb-mcp-notice__text strong {
+	font-weight: 700;
+	color: #0a3fa8;
+}
+
+.ssb-mcp-notice__divider {
+	display: inline-block;
+	width: 1px;
+	height: 16px;
+	margin: 0 12px;
+	background: #1d2327;
+	opacity: 0.14;
+	vertical-align: middle;
+}
+
+.ssb-mcp-notice__field {
+	display: flex;
+	flex: 1 1 300px;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 330px;
+	margin-left: -4px;
+	padding: 5px 5px 5px 14px;
+	border: 1px solid #9cbdf6;
+	border-radius: 24px;
+	background: #eef4ff;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.ssb-mcp-notice__typed {
+	flex: 1;
+	min-width: 0;
+	font-size: 14px;
+	color: #3c434a;
+	line-height: 1.3;
+	/* One line: long questions overflow on the left (ellipsis at the left) so the newest text and caret stay visible. */
+	direction: rtl;
+	overflow: hidden;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ssb-mcp-notice__typed > * {
+	direction: ltr;
+	unicode-bidi: bidi-override;
+}
+
+.ssb-mcp-notice__caret {
+	color: #0865ff;
+}
+
+/* Questions the script types (PHP copy of the notice); the React copy types them itself. */
+.ssb-mcp-notice__prompt {
+	display: none;
+}
+
+/* Blinks while a finished question stays on screen. */
+.ssb-mcp-notice__caret--blink {
+	animation: ssb-mcp-caret-blink 1s step-end infinite;
+}
+
+@keyframes ssb-mcp-caret-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ssb-mcp-notice__caret--blink {
+		animation: none;
+	}
+}
+
+.ssb-mcp-notice__send {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 14px;
+	background: #0a3fa8;
+	color: #fff;
+}
+
+.ssb-mcp-notice__send-icon {
+	transform: rotate(-90deg) translateX(0.7px);
+}
+
+.ssb-mcp-notice__apps {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+	margin-right: 14px;
+	margin-left: -6px; /* Next to the question input, as in Analytify; the link takes the free space. */
+	white-space: nowrap;
+	font-size: 13px;
+	font-weight: 500;
+	color: #1d2327;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__link {
+	display: flex;
+	flex: none;
+	margin-left: auto;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	white-space: nowrap;
+	color: #0a3fa8;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__link svg {
+	transition: transform 0.2s ease;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__link:hover {
+	color: #0a3fa8;
+	text-decoration: none;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__link:hover svg {
+	transform: translateX(2px);
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__link:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 2px;
+}
+
+.ssb-mcp-notice .ssb-mcp-notice__dismiss {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 18px;
+	color: #3c434a;
+	font-family: Arial, sans-serif; /* The × glyph sits off-centre in the UI font. */
+	font-size: 22px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+/* Hover as on LoginPress's notification close: a light fade, no background circle. */
+.ssb-mcp-notice .ssb-mcp-notice__dismiss:hover {
+	opacity: .8;
+}
+
+@media (max-width: 1280px) {
+	.ssb-mcp-notice__field {
+		display: none;
+	}
+}
+
+@media (max-width: 960px) {
+	.ssb-mcp-notice {
+		flex-wrap: wrap;
+	}
+
+	.ssb-mcp-notice .ssb-mcp-notice__text {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.ssb-mcp-notice__apps-text {
+		display: none;
+	}
+}
+
+/* Analytify MCP notice: tablet layout (783px to 1280px, as in Headers & Footers). The bar wraps:
+   logo, title and dismiss on the first row; example field, AI apps and link on the second. */
+@media screen and (max-width: 1280px) and (min-width: 783px) {
+	.ssb-mcp-notice-box .ssb-mcp-notice {
+		flex-wrap: wrap;
+		gap: 10px 14px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__text {
+		flex: 0 1 auto;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__field {
+		display: flex;
+		flex: 1 1 180px;
+		margin: 0;
+		max-width: 560px;
+		order: 2;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__apps {
+		margin: 0;
+		order: 2;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__apps-text {
+		display: block;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__link {
+		order: 2;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__dismiss {
+		margin-left: auto;
+		order: 1;
+	}
+
+	/* Line break: starts the second row; the negative margin cancels its extra row gap. */
+	.ssb-mcp-notice-box .ssb-mcp-notice::after {
+		content: "";
+		flex-basis: 100%;
+		height: 0;
+		margin-top: -10px;
+		order: 1;
+	}
+}
+
+/* Analytify MCP notice: mobile layout (WordPress mobile admin breakpoint). */
+@media screen and (max-width: 782px) {
+	.ssb-mcp-notice-box {
+		border: 1px solid #9cbdf6;
+		border-radius: 4px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice {
+		align-items: center;
+		border-bottom: 0;
+		column-gap: 14px;
+		display: grid;
+		grid-template-areas: "logo text" "field field" "apps link";
+		grid-template-columns: 60px minmax(0, 1fr);
+		padding: 14px;
+		position: relative;
+		row-gap: 14px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__logo {
+		grid-area: logo;
+		height: 60px;
+		width: 60px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__logo img {
+		height: 46px;
+		width: 46px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__logo-badge {
+		font-size: 10px;
+		padding: 3px 4.5px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__text {
+		align-items: flex-start;
+		display: flex;
+		flex-direction: column;
+		font-size: 14px;
+		font-weight: 500;
+		gap: 8px;
+		grid-area: text;
+		line-height: 1.3;
+		min-width: 0;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__pill {
+		font-size: 9px;
+		height: 19px;
+		margin: 0;
+		padding: 0 8px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__text strong {
+		font-size: 15px;
+		line-height: 1.2;
+		margin: 0;
+		white-space: nowrap;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__divider {
+		display: none;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__field {
+		box-sizing: border-box;
+		display: flex;
+		grid-area: field;
+		min-height: 50px;
+		margin: 0;
+		max-width: none;
+		padding: 5px 5px 5px 14px;
+		width: 100%;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__send {
+		height: 38px;
+		width: 38px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__apps {
+		display: flex;
+		font-size: 13px;
+		font-weight: 500;
+		gap: 3px;
+		grid-area: apps;
+		justify-self: start;
+		margin: 0;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__apps-text {
+		display: inline;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-apps img {
+		height: 24px;
+		width: 59px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__link {
+		grid-area: link;
+		justify-self: end;
+		margin: -10px 0;
+		min-height: 44px;
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__dismiss {
+		font-size: 24px;
+		height: 44px;
+		position: absolute;
+		right: 6px;
+		top: 8px;
+		width: 44px;
+	}
+}
+
+/* Below 360px the AI apps and the link no longer fit side by side: the link moves to its own row. */
+@media screen and (max-width: 359.98px) {
+	.ssb-mcp-notice-box .ssb-mcp-notice {
+		grid-template-areas: "logo text" "field field" "apps apps" "link link";
+	}
+
+	.ssb-mcp-notice-box .ssb-mcp-notice .ssb-mcp-notice__link {
+		justify-self: start;
+	}
+}
+
+/* Every other admin page: printed at the top of the page, above the Screen Options tabs (in_admin_header). */
+.ssb-mcp-notice-global {
+	margin: 20px 20px 10px 2px;
+}
+
+/* The settings-screen width and spacing of the box do not apply here. */
+.ssb-mcp-notice-global .ssb-mcp-notice-box {
+	max-width: none;
+	margin: 0;
+}
+
+@media screen and (max-width: 782px) {
+	.ssb-mcp-notice-global {
+		margin: 16px 10px 10px 0;
+	}
+}
+
+/* Up to 600px the admin bar scrolls away and #wpbody clears it with a 46px padding: clear it here instead.
+   Padding, not margin: a top margin would collapse into the page and push the admin bar down too. */
+@media screen and (max-width: 600px) {
+	.ssb-mcp-notice-global {
+		margin-top: 0;
+		padding-top: 62px;
+	}
+
+	.ssb-mcp-notice-global ~ #wpbody {
+		padding-top: 0;
+	}
+}
+
+/* Printed in admin_notices (inside #wpbody-content): clear the floated Screen Options tabs. */
+#wpbody-content > .ssb-mcp-notice-global {
+	clear: both;
+	margin-top: 0;
+	padding-top: 10px; /* Not a margin: next to the floated tabs it would be absorbed. */
+}

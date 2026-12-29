@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:25+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/blocks.editor.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,9 @@
             },
             "Click to post": [
                 "Kliknite na zverejnenie"
+            ],
+            "Enter your content ...": [
+                "Zadajte svoj obsah ..."
             ],
             "Theme": [
                 "T\u00e9ma"
@@ -52,8 +55,14 @@
             "\n Twitter username from SSB Settings Advanced tab will be appended to the end of the Tweet with the text \u201cvia @username\u201d.": [
                 "Twitter pou\u017e\u00edvate\u013esk\u00e9 meno z pokro\u010dil\u00e9ho nastavenia SSB bude pridan\u00e9 na koniec Tweeta s textom \u201ecez @username\u201c."
             ],
-            "Enter your content ...": [
-                "Zadajte svoj obsah ..."
+            "Align Left": [
+                "Zarovna\u0165 v\u013eavo"
+            ],
+            "Align Center": [
+                "Zarovna\u0165 na stred"
+            ],
+            "Align Right": [
+                "Zarovna\u0165 vpravo"
             ],
             "Configuration": [
                 "Konfigur\u00e1cia"
@@ -69,15 +78,6 @@
             ],
             "Order": [
                 "Poradie"
-            ],
-            "Align Left": [
-                "Zarovna\u0165 v\u013eavo"
-            ],
-            "Align Center": [
-                "Zarovna\u0165 na stred"
-            ],
-            "Align Right": [
-                "Zarovna\u0165 vpravo"
             ]
         }
     }

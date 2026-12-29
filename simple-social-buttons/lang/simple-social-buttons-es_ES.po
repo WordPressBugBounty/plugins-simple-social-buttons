@@ -1,5 +1,5 @@
 # Copyright (C) 2026 WPBrigade
-# This file is distributed under the same license as the Simple Social Buttons plugin.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: simplesocialbuttons\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2017-10-28 11:37+0500\n"
-"PO-Revision-Date: 2026-09-24 10:16+0000\n"
+"PO-Revision-Date: 2026-12-29 13:46+0000\n"
 "X-Generator: Poedit 2.0.2\n"
 "X-Domain: simple-social-buttons\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -21,10 +21,10 @@ msgstr ""
 "X-Poedit-SearchPath-0: ..\n"
 
 #: simple-social-buttons.php
-#: classes/class-ssb-admin-bar-purge.php:80
-#: src/components/Help.jsx:40
+#: classes/class-ssb-admin-bar-purge.php:85
+#: src/components/Help.jsx:62
 #: src/components/ImportExport.jsx:240
-#: src/index.js:597
+#: src/index.js:695
 #. Plugin Name of the plugin
 msgid "Simple Social Buttons"
 msgstr "Botones Sociales Simples"
@@ -61,25 +61,26 @@ msgstr ""
 "https://www.WPBrigade.com/?utm_source=simple-social-buttons-lite&utm_"
 "medium=author-url-link"
 
-#: classes/class-ssb-admin-bar-purge.php:89
+#: classes/class-ssb-admin-bar-purge.php:95
 msgid "Purge caches (30 recent posts/pages)"
 msgstr "Purgar cachés (30 publicaciones/páginas recientes)"
 
-#: classes/class-ssb-admin-bar-purge.php:99
+#: classes/class-ssb-admin-bar-purge.php:105
 msgid "Purge all (internal + API cache)"
 msgstr "Purgar todo (caché interno + API)"
 
-#: classes/class-ssb-admin-bar-purge.php:124
+#: classes/class-ssb-admin-bar-purge.php:155
 msgid "You do not have permission to purge share caches."
 msgstr "No tiene permiso para purgar cachés de compartición."
 
-#: classes/class-ssb-admin-bar-purge.php:181
-#: classes/class-ssb-admin-bar-purge.php:313
+#: classes/class-ssb-admin-bar-purge.php:212
+#: classes/class-ssb-admin-bar-purge.php:344
 msgid "Purging all share caches in the background…"
 msgstr "Purgando todas las cachés de compartición en segundo plano…"
 
-#: classes/class-ssb-admin-bar-purge.php:217
+#: classes/class-ssb-admin-bar-purge.php:248
 #. translators: 1: posts processed, 2: internal queue flushes.
+#, php-format
 msgid ""
 "Purged %1$d posts/pages. Internal queue flushed for %2$d. No posts found "
 "for API refetch."
@@ -87,31 +88,33 @@ msgstr ""
 "Se han purgado %1$d publicaciones/páginas. Cola interna vaciada para %2$d. "
 "No se encontraron publicaciones para re-fetch de API."
 
-#: classes/class-ssb-admin-bar-purge.php:230
+#: classes/class-ssb-admin-bar-purge.php:261
 msgid "Internal share queue flushed. No posts found for API refetch."
 msgstr ""
 "Cola interna de compartición vaciada. No se encontraron publicaciones para "
 "re-fetch de API."
 
-#: classes/class-ssb-admin-bar-purge.php:253
+#: classes/class-ssb-admin-bar-purge.php:284
 #. translators: %d: number of posts.
+#, php-format
 msgid "Purging share caches for %d recent posts/pages in the background…"
 msgstr ""
 "Purgando cachés de compartición para %d publicaciones/páginas recientes en "
 "segundo plano…"
 
-#: classes/class-ssb-admin-bar-purge.php:274
+#: classes/class-ssb-admin-bar-purge.php:305
 msgid "Purge all is not enabled on this site."
 msgstr "Purgar todo no está habilitado en este sitio."
 
-#: classes/class-ssb-admin-bar-purge.php:341
+#: classes/class-ssb-admin-bar-purge.php:372
 msgid "The background purge could not be scheduled. Please try Purge All again."
 msgstr ""
 "No se pudo programar la purga en segundo plano. Por favor, intente Purgar "
 "Todo de nuevo."
 
-#: classes/class-ssb-admin-bar-purge.php:355
+#: classes/class-ssb-admin-bar-purge.php:386
 #. translators: 1: posts processed, 2: internal queue flushes, 3: API refetches.
+#, php-format
 msgid ""
 "Purged %1$d posts/pages. Internal queue flushed for %2$d. API counts "
 "refetched for %3$d."
@@ -119,43 +122,45 @@ msgstr ""
 "Se han purgado %1$d publicaciones/páginas. Cola interna vaciada para %2$d. "
 "Contadores de API recuperados para %3$d."
 
-#: classes/class-ssb-admin-bar-purge.php:366
+#: classes/class-ssb-admin-bar-purge.php:397
 #. translators: %d: number of posts.
+#, php-format
 msgid "Purge all complete. API counts refetched for %d posts/pages."
 msgstr ""
 "Purgar todo completo. Contadores de API recuperados para %d "
 "publicaciones/páginas."
 
-#: classes/class-ssb-admin-bar-purge.php:445
+#: classes/class-ssb-admin-bar-purge.php:477
 #. translators: 1: done count, 2: total count.
+#, php-format
 msgid "(%1$d / %2$d posts)"
 msgstr "(%1$d / %2$d publicaciones)"
 
-#: classes/class-ssb-admin-bar-purge.php:556
+#: classes/class-ssb-admin-bar-purge.php:593
 msgid "Permission denied"
 msgstr "Permiso denegado"
 
-#: classes/class-ssb-admin.php:238
+#: classes/class-ssb-admin.php:242
 msgid "SSB Settings"
 msgstr "SSB opciones"
 
-#: classes/class-ssb-admin.php:269
+#: classes/class-ssb-admin.php:274
 msgid "Hide Simple Social Buttons"
 msgstr "Ocultar Simple Social Buttons"
 
-#: classes/class-ssb-admin.php:336
+#: classes/class-ssb-admin.php:342
 msgid "You are not allowed to perform this action."
 msgstr "No tiene permitido realizar esta acción."
 
-#: classes/class-ssb-admin.php:342
+#: classes/class-ssb-admin.php:348
 msgid "Security check failed."
 msgstr "Fallo en la comprobación de seguridad."
 
-#: classes/class-ssb-admin.php:511
+#: classes/class-ssb-admin.php:518
 msgid "Leave A Review?"
 msgstr "¿Dejar una reseña?"
 
-#: classes/class-ssb-admin.php:515
+#: classes/class-ssb-admin.php:522
 msgid ""
 "We hope you've enjoyed using Simple Social Buttons!\n"
 "\t\t\t\tWould you consider leaving us a review on WordPress.org?"
@@ -163,106 +168,193 @@ msgstr ""
 "¡Esperamos que hayas disfrutado usando Simple Social Buttons! "
 "¿Considerarías dejarnos una reseña en WordPress.org?"
 
-#: classes/class-ssb-admin.php:527
+#: classes/class-ssb-admin.php:534
 msgid "Sure! I'd love to!"
 msgstr "¡Claro! ¡Me encantaría!"
 
-#: classes/class-ssb-admin.php:533
+#: classes/class-ssb-admin.php:540
 msgid "I've already left a review"
 msgstr "Ya he dejado una reseña"
 
-#: classes/class-ssb-admin.php:539
+#: classes/class-ssb-admin.php:546
 msgid "Maybe Later"
 msgstr "Quizás más tarde"
 
-#: classes/class-ssb-admin.php:545
+#: classes/class-ssb-admin.php:552
 msgid "Never show again"
 msgstr "No volver a mostrar"
 
-#: classes/class-ssb-admin.php:664
+#: classes/class-ssb-admin.php:671
 msgid "Vote!"
 msgstr "¡Vota!"
 
-#: classes/class-ssb-admin.php:669
+#: classes/class-ssb-admin.php:676
 msgid "Rate"
 msgstr "Calificar"
 
-#: classes/class-ssb-react-admin.php:268
-#: classes/class-ssb-react-admin.php:269
+#: classes/class-ssb-react-admin.php:322
+#: classes/class-ssb-react-admin.php:323
 #: classes/class-ssb-settings.php:83
 #: classes/class-ssb-settings.php:84
 msgid "Help"
 msgstr "Ayuda"
 
-#: classes/class-ssb-react-admin.php:278
+#: classes/class-ssb-react-admin.php:332
 #: classes/class-ssb-settings.php:92
 msgid "Import and export settings"
 msgstr "Importar y exportar configuraciones"
 
-#: classes/class-ssb-react-admin.php:279
+#: classes/class-ssb-react-admin.php:333
 #: classes/class-ssb-settings.php:93
 msgid "Import / Export"
 msgstr "Importar / Exportar"
 
-#: classes/class-ssb-react-admin.php:311
-#: classes/class-ssb-react-admin.php:312
-#: classes/class-ssb-settings-structure.php:807
+#: classes/class-ssb-react-admin.php:360
+#: classes/class-ssb-react-admin.php:361
+#: classes/class-ssb-react-admin.php:525
+#: src/components/SsbMcpNotice.jsx:83
+#: src/components/widgets/SsbMcpWidget.jsx:138
+msgid "Analytify MCP"
+msgstr "Analytify MCP"
+
+#: classes/class-ssb-react-admin.php:361
+msgid "New"
+msgstr "Nuevo"
+
+#: classes/class-ssb-react-admin.php:505
+#: src/components/widgets/SsbMcpWidget.jsx:15
+msgid "Which pages lost traffic this week?"
+msgstr "¿Qué páginas perdieron tráfico esta semana?"
+
+#: classes/class-ssb-react-admin.php:506
+#: src/components/widgets/SsbMcpWidget.jsx:19
+msgid "Where do my buyers come from?"
+msgstr "¿De dónde vienen mis compradores?"
+
+#: classes/class-ssb-react-admin.php:507
+#: src/components/widgets/SsbMcpWidget.jsx:23
+msgid "Which posts gained the most views?"
+msgstr "¿Qué publicaciones ganaron más vistas?"
+
+#: classes/class-ssb-react-admin.php:508
+#: src/components/widgets/SsbMcpWidget.jsx:27
+msgid "How did my site do in the last 7 days?"
+msgstr "¿Cómo le fue a mi sitio en los últimos 7 días?"
+
+#: classes/class-ssb-react-admin.php:514
+#: src/components/SsbMcpNotice.jsx:75
+msgid "Analytify MCP announcement"
+msgstr "Anuncio de Analytify MCP"
+
+#: classes/class-ssb-react-admin.php:518
+#: src/components/SsbMcpNotice.jsx:77
+#: src/components/widgets/SsbMcpWidget.jsx:135
+msgid "Analytify"
+msgstr "Analytify"
+
+#: classes/class-ssb-react-admin.php:524
+#: src/components/SsbMcpNotice.jsx:82
+#: src/components/widgets/SsbMcpWidget.jsx:139
+msgid "NEW"
+msgstr "NUEVO"
+
+#: classes/class-ssb-react-admin.php:527
+#: src/components/SsbMcpNotice.jsx:85
+msgid "Just Ask Your Google Analytics:"
+msgstr "Solo Pregunta a Tu Google Analytics:"
+
+#: classes/class-ssb-react-admin.php:540
+#: src/components/SsbMcpNotice.jsx:99
+msgid "Example question: Which pages lost traffic this week?"
+msgstr "Pregunta de ejemplo: ¿Qué páginas perdieron tráfico esta semana?"
+
+#: classes/class-ssb-react-admin.php:542
+#: src/components/SsbMcpNotice.jsx:106
+msgid "Works with Claude, ChatGPT and other AI apps"
+msgstr "Funciona con Claude, ChatGPT y otras aplicaciones de IA"
+
+#: classes/class-ssb-react-admin.php:545
+#: src/components/SsbMcpNotice.jsx:108
+msgid "In Your AI App"
+msgstr "En Tu Aplicación de IA"
+
+#: classes/class-ssb-react-admin.php:548
+#: src/components/SsbMcpNotice.jsx:112
+msgid "See How It Works"
+msgstr "Ver Cómo Funciona"
+
+#: classes/class-ssb-react-admin.php:549
+#: src/components/SsbMcpNotice.jsx:113
+#: src/components/widgets/SsbMcpWidget.jsx:192
+msgid "(opens in a new tab)"
+msgstr "(se abre en una nueva pestaña)"
+
+#: classes/class-ssb-react-admin.php:553
+#: src/components/SsbMcpNotice.jsx:120
+msgid "Dismiss Analytify MCP notice"
+msgstr "Descartar aviso de Analytify MCP"
+
+#: classes/class-ssb-react-admin.php:610
+#: classes/class-ssb-react-admin.php:611
+#: classes/class-ssb-settings-structure.php:816
 msgid "Upgrade to Pro"
 msgstr "Actualizar a Pro"
 
-#: classes/class-ssb-react-admin.php:571
+#: classes/class-ssb-react-admin.php:957
 msgid "Overview"
 msgstr "Resumen"
 
-#: classes/class-ssb-react-admin.php:572
+#: classes/class-ssb-react-admin.php:958
 msgid "This is the React-powered admin interface for Simple Social Buttons."
 msgstr ""
 "Esta es la interfaz de administración impulsada por React para Simple "
 "Social Buttons."
 
-#: classes/class-ssb-react-admin.php:846
+#: classes/class-ssb-react-admin.php:1235
 msgid "Invalid data"
 msgstr "Datos inválidos"
 
-#: classes/class-ssb-react-admin.php:862
-#: classes/class-ssb-react-admin.php:907
+#: classes/class-ssb-react-admin.php:1245
+#: classes/class-ssb-react-admin.php:1300
 #. translators: %s: invalid section name.
+#, php-format
 msgid "Invalid settings section: %s"
 msgstr "Sección de configuraciones inválida: %s"
 
-#: classes/class-ssb-react-admin.php:886
+#: classes/class-ssb-react-admin.php:1278
 msgid "Factory reset completed! All settings restored to defaults."
 msgstr ""
 "¡Restablecimiento de fábrica completado! Todas las configuraciones "
 "restauradas a los valores predeterminados."
 
-#: classes/class-ssb-react-admin.php:887
+#: classes/class-ssb-react-admin.php:1279
 msgid "All settings saved successfully!"
 msgstr "¡Todas las configuraciones guardadas con éxito!"
 
-#: classes/class-ssb-settings-structure.php:479
-#: classes/class-ssb-settings.php:322
-#: classes/class-ssb-settings.php:479
+#: classes/class-ssb-settings-structure.php:482
+#: classes/class-ssb-settings.php:323
+#: classes/class-ssb-settings.php:480
 #: src/components/form-fields/SsbPostTypesField.jsx:14
 #: src/components/sections/SsbInlineSection.jsx:266
 #: src/components/sections/SsbSidebarSection.jsx:225
 msgid "Post Type Settings"
 msgstr "Configuraciones de tipo de publicación"
 
-#: classes/class-ssb-settings-structure.php:805
+#: classes/class-ssb-settings-structure.php:814
 msgid "Support"
 msgstr "Soporte"
 
-#: classes/class-ssb-settings-structure.php:837
+#: classes/class-ssb-settings-structure.php:851
 msgid "Documentation"
 msgstr "Documentación"
 
-#: classes/class-ssb-settings-structure.php:884
+#: classes/class-ssb-settings-structure.php:898
 msgid "makes Social Sharing easy for everyone"
 msgstr "hace que el Compartir en Redes Sociales sea fácil para todos"
 
-#: classes/class-ssb-settings-structure.php:890
+#: classes/class-ssb-settings-structure.php:904
 #. translators: %1$s and %5$s are the opening strong tag, %2$s and %4$s are the closing strong tag.
+#, php-format
 msgid ""
 "%1$sSimple Social Buttons%2$s by %1$s%3$sWPBrigade%4$s%5$s adds an advanced "
 "set of social media sharing buttons to your WordPress sites, such as:\n"
@@ -279,81 +371,80 @@ msgstr ""
 "\t\t\t\t\t\tEsto lo convierte en el plugin de compartir en redes sociales "
 "más flexible de todos los tiempos para Todos."
 
-#: classes/class-ssb-settings-structure.php:921
+#: classes/class-ssb-settings-structure.php:937
 #: src/components/widgets/SsbFollowPlugins.jsx:12
 msgid "Spread the Word"
 msgstr "Difundir la Palabra"
 
-#: classes/class-ssb-settings-structure.php:926
+#: classes/class-ssb-settings-structure.php:942
 #: src/components/widgets/SsbFollowPlugins.jsx:30
 #: src/components/widgets/SsbFollowPlugins.jsx:33
 msgid "Share on X/Twitter"
 msgstr "Compartir en X/Twitter"
 
-#: classes/class-ssb-settings-structure.php:930
+#: classes/class-ssb-settings-structure.php:946
 #: src/components/widgets/SsbFollowPlugins.jsx:19
 #: src/components/widgets/SsbFollowPlugins.jsx:22
 #, fuzzy
 msgid "Share on Facebook"
 msgstr "Paweł Rabinek en Facebook"
 
-#: classes/class-ssb-settings-structure.php:936
+#: classes/class-ssb-settings-structure.php:952
 #: src/components/widgets/SsbFollowPlugins.jsx:52
 #: src/components/widgets/SsbFollowPlugins.jsx:55
 msgid "Rate on WordPress.org"
 msgstr "Calificar en WordPress.org"
 
-#: classes/class-ssb-settings-structure.php:945
+#: classes/class-ssb-settings-structure.php:961
 msgid "Subscribe Newsletter"
 msgstr "Suscribirse al Boletín"
 
-#: classes/class-ssb-settings-structure.php:948
-#: simple-social-buttons.php:2713
-#: simple-social-buttons.php:2722
-#: src/components/widgets/SsbNewsletterWidget.jsx:146
+#: classes/class-ssb-settings-structure.php:964
+#: simple-social-buttons.php:2691
+#: simple-social-buttons.php:2700
+#: src/components/widgets/SsbNewsletterWidget.jsx:140
 #: src/utils/constants.js:135
 msgid "Email"
 msgstr "Correo Electrónico"
 
-#: classes/class-ssb-settings-structure.php:953
-#: src/components/widgets/SsbNewsletterWidget.jsx:157
+#: classes/class-ssb-settings-structure.php:969
 msgid "Name"
 msgstr "Nombre"
 
-#: classes/class-ssb-settings-structure.php:969
+#: classes/class-ssb-settings-structure.php:985
 #: src/components/widgets/SsbRecommendedPlugins.jsx:38
 msgid "Recommended Plugins"
 msgstr "Plugins Recomendados"
 
-#: classes/class-ssb-settings-structure.php:973
+#: classes/class-ssb-settings-structure.php:989
 #: src/components/widgets/SsbRecommendedPlugins.jsx:11
 #: src/components/widgets/SsbRecommendedPlugins.jsx:13
 msgid "Customize WordPress Login Page"
 msgstr "Personalizar la Página de Inicio de Sesión de WordPress"
 
-#: classes/class-ssb-settings-structure.php:977
+#: classes/class-ssb-settings-structure.php:993
 #: src/components/widgets/SsbRecommendedPlugins.jsx:17
 #: src/components/widgets/SsbRecommendedPlugins.jsx:19
 msgid "Simplify Google Analytics in WordPress"
 msgstr "Simplificar Google Analytics en WordPress"
 
-#: classes/class-ssb-settings-structure.php:981
+#: classes/class-ssb-settings-structure.php:997
 #: src/components/widgets/SsbRecommendedPlugins.jsx:23
 #: src/components/widgets/SsbRecommendedPlugins.jsx:25
 msgid "Related Posts Thumbnails"
 msgstr "Miniaturas de Publicaciones Relacionadas"
 
-#: classes/class-ssb-settings-structure.php:985
+#: classes/class-ssb-settings-structure.php:1001
 #: src/components/widgets/SsbRecommendedPlugins.jsx:29
 #: src/components/widgets/SsbRecommendedPlugins.jsx:31
 msgid "Under Construction & Maintenance mode"
 msgstr "Modo en Construcción y Mantenimiento"
 
-#: classes/class-ssb-settings-structure.php:1293
+#: classes/class-ssb-settings-structure.php:1310
 msgid "Choose File"
 msgstr "Elegir Archivo"
 
-#: classes/class-ssb-settings-structure.php:1586
+#: classes/class-ssb-settings-structure.php:1605
 msgid ""
 "Social media is about the people! Not about your business. Provide for the "
 "people and the people will provide you."
@@ -361,15 +452,14 @@ msgstr ""
 "¡Las redes sociales son sobre las personas! No sobre tu negocio. Provee "
 "para la gente y la gente te proveerá."
 
-#: classes/class-ssb-settings-structure.php:1593
-#: assets/js/blocks.editor.js:2
+#: classes/class-ssb-settings-structure.php:1612
 #: blocks/click-to-tweet/index.js:65
 msgid "Click to post"
 msgstr "Clic para publicar"
 
 #: classes/class-ssb-settings.php:74
 #: classes/class-ssb-settings.php:75
-#: simple-social-buttons.php:529
+#: simple-social-buttons.php:546
 #: src/utils/constants.js:13
 msgid "Settings"
 msgstr "Opciones"
@@ -391,7 +481,7 @@ msgid "Social Buttons Positions"
 msgstr "Posiciones de Botones Sociales"
 
 #: classes/class-ssb-settings.php:126
-#: classes/class-ssb-settings.php:215
+#: classes/class-ssb-settings.php:216
 #: src/components/sections/SsbPositionsSection.jsx:23
 #: src/components/sections/SsbSidebarSection.jsx:82
 msgid "Sidebar"
@@ -403,14 +493,14 @@ msgid "On Media"
 msgstr "En Medios"
 
 #: classes/class-ssb-settings.php:136
-#: classes/class-ssb-settings.php:218
+#: classes/class-ssb-settings.php:219
 #: src/components/sections/ProSections.jsx:133
 #: src/components/sections/SsbPositionsSection.jsx:26
 msgid "Popup"
 msgstr "Ventana emergente"
 
 #: classes/class-ssb-settings.php:141
-#: classes/class-ssb-settings.php:219
+#: classes/class-ssb-settings.php:220
 #: src/components/sections/ProSections.jsx:153
 #: src/components/sections/SsbPositionsSection.jsx:27
 msgid "Fly In"
@@ -430,81 +520,81 @@ msgstr "Características adicionales"
 msgid "Home"
 msgstr "Inicio"
 
-#: classes/class-ssb-settings.php:216
+#: classes/class-ssb-settings.php:217
 #: src/components/sections/SsbPositionsSection.jsx:24
 msgid "Inline"
 msgstr "En línea"
 
-#: classes/class-ssb-settings.php:217
+#: classes/class-ssb-settings.php:218
 #: src/components/sections/SsbPositionsSection.jsx:25
 msgid "Media"
 msgstr "Medios"
 
-#: classes/class-ssb-settings.php:226
+#: classes/class-ssb-settings.php:227
 #: src/components/sections/SsbSidebarSection.jsx:97
 msgid "Sidebar Orientation"
 msgstr "Orientación de la barra lateral"
 
-#: classes/class-ssb-settings.php:228
-#: classes/class-ssb-settings.php:357
+#: classes/class-ssb-settings.php:229
+#: classes/class-ssb-settings.php:358
 msgid "<h4>Display Settings</h4>"
 msgstr "<h4>Configuraciones de visualización</h4>"
 
-#: classes/class-ssb-settings.php:232
-#: classes/class-ssb-settings.php:373
+#: classes/class-ssb-settings.php:233
+#: classes/class-ssb-settings.php:374
 #: src/components/sections/SsbInlineSection.jsx:120
 #: src/components/sections/SsbSidebarSection.jsx:100
 msgid "Left"
 msgstr "Izquierda"
 
-#: classes/class-ssb-settings.php:233
-#: classes/class-ssb-settings.php:375
+#: classes/class-ssb-settings.php:234
+#: classes/class-ssb-settings.php:376
 #: src/components/sections/SsbInlineSection.jsx:122
 #: src/components/sections/SsbSidebarSection.jsx:101
 msgid "Right"
 msgstr "Derecha"
 
-#: classes/class-ssb-settings.php:239
+#: classes/class-ssb-settings.php:240
 #: src/components/sections/SsbSidebarSection.jsx:107
 msgid "Intro Animation"
 msgstr "Animación de introducción"
 
-#: classes/class-ssb-settings.php:243
-#: classes/class-ssb-settings.php:385
+#: classes/class-ssb-settings.php:244
+#: classes/class-ssb-settings.php:386
 #: src/components/sections/SsbInlineSection.jsx:131
 #: src/components/sections/SsbSidebarSection.jsx:110
 msgid "No"
 msgstr "No"
 
-#: classes/class-ssb-settings.php:244
+#: classes/class-ssb-settings.php:245
 #: src/components/sections/SsbSidebarSection.jsx:111
 msgid "From Right"
 msgstr "Desde la derecha"
 
-#: classes/class-ssb-settings.php:245
+#: classes/class-ssb-settings.php:246
 #: src/components/sections/SsbSidebarSection.jsx:112
 msgid "From Top"
 msgstr "Desde arriba"
 
-#: classes/class-ssb-settings.php:246
+#: classes/class-ssb-settings.php:247
 #: src/components/sections/SsbSidebarSection.jsx:113
 msgid "From Bottom"
 msgstr "Desde abajo"
 
-#: classes/class-ssb-settings.php:247
+#: classes/class-ssb-settings.php:248
 #: src/components/sections/SsbSidebarSection.jsx:114
 msgid "From Left"
 msgstr "Desde la izquierda"
 
-#: classes/class-ssb-settings.php:248
-#: classes/class-ssb-settings.php:390
+#: classes/class-ssb-settings.php:249
+#: classes/class-ssb-settings.php:391
 #: src/components/sections/SsbInlineSection.jsx:136
 #: src/components/sections/SsbSidebarSection.jsx:115
 msgid "Fade In"
 msgstr "Desvanecer"
 
-#: classes/class-ssb-settings.php:254
-#: classes/class-ssb-settings.php:396
+#: classes/class-ssb-settings.php:255
+#: classes/class-ssb-settings.php:397
 msgid ""
 "<p id=\"share-count-message\" >For Facebook share count you need to add "
 "Facebook App id and secret in the Social tab.</p>"
@@ -513,85 +603,85 @@ msgstr ""
 "necesitas agregar el id de la aplicación de Facebook y el secreto en la "
 "pestaña Social.</p>"
 
-#: classes/class-ssb-settings.php:258
-#: classes/class-ssb-settings.php:400
+#: classes/class-ssb-settings.php:259
+#: classes/class-ssb-settings.php:401
 #: src/components/sections/SsbInlineSection.jsx:143
 #: src/components/sections/SsbSidebarSection.jsx:122
 msgid "Display Share Counts"
 msgstr "Mostrar Conteos de Compartición"
 
-#: classes/class-ssb-settings.php:264
-#: classes/class-ssb-settings.php:406
+#: classes/class-ssb-settings.php:265
+#: classes/class-ssb-settings.php:407
 #: src/components/sections/SsbInlineSection.jsx:153
 #: src/components/sections/SsbSidebarSection.jsx:134
 msgid "Display Total Shares"
 msgstr "Mostrar Total de Comparticiones"
 
-#: classes/class-ssb-settings.php:270
+#: classes/class-ssb-settings.php:271
 #: src/components/sections/SsbSidebarSection.jsx:176
 msgid "Display Text on hover"
 msgstr "Mostrar Texto al pasar el cursor"
 
-#: classes/class-ssb-settings.php:276
+#: classes/class-ssb-settings.php:277
 #: src/components/sections/SsbSidebarSection.jsx:183
 msgid "Flat Button Style"
 msgstr "Estilo de Botón Plano"
 
-#: classes/class-ssb-settings.php:282
-#: classes/class-ssb-settings.php:412
+#: classes/class-ssb-settings.php:283
+#: classes/class-ssb-settings.php:413
 #: src/components/sections/SsbInlineSection.jsx:170
 #: src/components/sections/SsbSidebarSection.jsx:151
 msgid "Add Icon Spacing"
 msgstr "Añadir Espaciado de Icono"
 
-#: classes/class-ssb-settings.php:289
-#: classes/class-ssb-settings.php:419
+#: classes/class-ssb-settings.php:290
+#: classes/class-ssb-settings.php:420
 #: src/components/sections/SsbInlineSection.jsx:179
 #: src/components/sections/SsbSidebarSection.jsx:160
 msgid "Enter the Space in Pixel"
 msgstr "Introduce el Espacio en Píxeles"
 
-#: classes/class-ssb-settings.php:296
+#: classes/class-ssb-settings.php:297
 #: src/components/sections/SsbSidebarSection.jsx:169
 msgid "Sticky Bottom (Mobile)"
 msgstr "Fijo en la Parte Inferior (Móvil)"
 
-#: classes/class-ssb-settings.php:302
-#: classes/class-ssb-settings.php:426
+#: classes/class-ssb-settings.php:303
+#: classes/class-ssb-settings.php:427
 #: src/components/sections/SsbInlineSection.jsx:188
 #: src/components/sections/SsbSidebarSection.jsx:190
 msgid "Hide On Mobile Devices"
 msgstr "Ocultar en Dispositivos Móviles"
 
-#: classes/class-ssb-settings.php:308
-#: classes/class-ssb-settings.php:432
+#: classes/class-ssb-settings.php:309
+#: classes/class-ssb-settings.php:433
 #: src/components/sections/SsbInlineSection.jsx:195
 #: src/components/sections/SsbSidebarSection.jsx:197
 msgid "Limit Social Icons"
 msgstr "Limitar Iconos Sociales"
 
-#: classes/class-ssb-settings.php:315
-#: classes/class-ssb-settings.php:439
+#: classes/class-ssb-settings.php:316
+#: classes/class-ssb-settings.php:440
 #: src/components/sections/SsbInlineSection.jsx:213
 #: src/components/sections/SsbSidebarSection.jsx:215
 msgid "Maximum Icons to Show"
 msgstr "Máximo de Iconos a Mostrar"
 
-#: classes/class-ssb-settings.php:323
-#: classes/class-ssb-settings.php:480
-#: classes/class-ssb-settings.php:653
+#: classes/class-ssb-settings.php:324
+#: classes/class-ssb-settings.php:481
+#: classes/class-ssb-settings.php:654
 msgid "Multi checkbox description"
 msgstr "Descripción de múltiples casillas de verificación"
 
-#: classes/class-ssb-settings.php:335
+#: classes/class-ssb-settings.php:336
 #: src/components/widgets/SsbGoProSection.jsx:14
 msgid "Want More Control Over Your Sidebar Social Buttons Styling?"
 msgstr ""
 "¿Quieres más control sobre el estilo de tus botones sociales en la barra "
 "lateral?"
 
-#: classes/class-ssb-settings.php:339
-#: classes/class-ssb-settings.php:496
+#: classes/class-ssb-settings.php:340
+#: classes/class-ssb-settings.php:497
 msgid ""
 "Simple Social Buttons Pro lets you set custom background, hover, and icon "
 "colors for every button,\n"
@@ -611,215 +701,216 @@ msgstr ""
 "\t\t\t\t\t\tPro también añade características como botones en imágenes, "
 "ventanas emergentes al intentar salir, animaciones de deslizamiento y más."
 
-#: classes/class-ssb-settings.php:355
+#: classes/class-ssb-settings.php:356
 #: src/components/sections/SsbInlineSection.jsx:110
 msgid "Icon Position"
 msgstr "Posición del Icono"
 
-#: classes/class-ssb-settings.php:361
+#: classes/class-ssb-settings.php:362
 #: src/components/sections/SsbInlineSection.jsx:22
 msgid "Above The Content"
 msgstr "Sobre el Contenido"
 
-#: classes/class-ssb-settings.php:362
+#: classes/class-ssb-settings.php:363
 #: src/components/sections/SsbInlineSection.jsx:23
 msgid "Below The Content"
 msgstr "Debajo del Contenido"
 
-#: classes/class-ssb-settings.php:363
+#: classes/class-ssb-settings.php:364
 #: src/components/sections/SsbInlineSection.jsx:24
 msgid "Above + Below The Content"
 msgstr "Sobre + Debajo del Contenido"
 
-#: classes/class-ssb-settings.php:369
+#: classes/class-ssb-settings.php:370
 #: src/components/sections/SsbInlineSection.jsx:117
 msgid "Icon Alignment"
 msgstr "Alineación del Icono"
 
-#: classes/class-ssb-settings.php:374
+#: classes/class-ssb-settings.php:375
 #: src/components/sections/SsbInlineSection.jsx:121
 msgid "Centered"
 msgstr "Centrado"
 
-#: classes/class-ssb-settings.php:381
+#: classes/class-ssb-settings.php:382
 #: src/components/sections/SsbInlineSection.jsx:128
 msgid "Animation"
 msgstr "Animación"
 
-#: classes/class-ssb-settings.php:386
+#: classes/class-ssb-settings.php:387
 #: src/components/sections/SsbInlineSection.jsx:132
 msgid "From bottom"
 msgstr "Desde abajo"
 
-#: classes/class-ssb-settings.php:387
+#: classes/class-ssb-settings.php:388
 #: src/components/sections/SsbInlineSection.jsx:133
 msgid "From top"
 msgstr "Desde arriba"
 
-#: classes/class-ssb-settings.php:388
+#: classes/class-ssb-settings.php:389
 #: src/components/sections/SsbInlineSection.jsx:134
 msgid "From left"
 msgstr "Desde la izquierda"
 
-#: classes/class-ssb-settings.php:389
+#: classes/class-ssb-settings.php:390
 #: src/components/sections/SsbInlineSection.jsx:135
 msgid "From right"
 msgstr "Desde la derecha"
 
-#: classes/class-ssb-settings.php:446
+#: classes/class-ssb-settings.php:447
 #: src/components/sections/SsbInlineSection.jsx:223
 #, fuzzy
 msgid "Show at Category pages"
 msgstr "Páginas de categorías"
 
-#: classes/class-ssb-settings.php:452
+#: classes/class-ssb-settings.php:453
 #: src/components/sections/SsbInlineSection.jsx:230
 #, fuzzy
 msgid "Show at Archive pages"
 msgstr "Páginas de archivo"
 
-#: classes/class-ssb-settings.php:459
+#: classes/class-ssb-settings.php:460
 #: src/components/sections/SsbInlineSection.jsx:237
 #, fuzzy
 msgid "Show at Tag pages"
 msgstr "Páginas de etiquetas"
 
-#: classes/class-ssb-settings.php:465
+#: classes/class-ssb-settings.php:466
 #: src/components/sections/SsbInlineSection.jsx:244
 msgid "Show at Search pages"
 msgstr "Mostrar en páginas de búsqueda"
 
-#: classes/class-ssb-settings.php:471
+#: classes/class-ssb-settings.php:472
 #: src/components/sections/SsbInlineSection.jsx:252
 msgid "Share Title"
 msgstr "Compartir título"
 
-#: classes/class-ssb-settings.php:492
+#: classes/class-ssb-settings.php:493
 #: src/components/widgets/SsbGoProSection.jsx:19
 msgid "Want More Control Over Your Inline Social Buttons Styling?"
 msgstr "¿Quieres más control sobre el estilo de tus botones sociales en línea?"
 
-#: classes/class-ssb-settings.php:513
+#: classes/class-ssb-settings.php:514
 msgid "Twitter/X @username:"
 msgstr "Twitter/X @usuario:"
 
-#: classes/class-ssb-settings.php:519
+#: classes/class-ssb-settings.php:520
 msgid "Http/Https counts resolve:"
 msgstr "Conteos de Http/Https resueltos:"
 
-#: classes/class-ssb-settings.php:524
+#: classes/class-ssb-settings.php:525
 #: src/components/sections/SsbAdvancedTab.jsx:55
 msgid "Internal Share Flush Interval"
 msgstr "Intervalo de vaciado de compartición interna"
 
-#: classes/class-ssb-settings.php:527
+#: classes/class-ssb-settings.php:528
 msgid "1 hour"
 msgstr "1 hora"
 
-#: classes/class-ssb-settings.php:528
+#: classes/class-ssb-settings.php:529
 msgid "2 hours"
 msgstr "2 horas"
 
-#: classes/class-ssb-settings.php:529
+#: classes/class-ssb-settings.php:530
 msgid "3 hours"
 msgstr "3 horas"
 
-#: classes/class-ssb-settings.php:530
+#: classes/class-ssb-settings.php:531
 msgid "4 hours"
 msgstr "4 horas"
 
-#: classes/class-ssb-settings.php:531
+#: classes/class-ssb-settings.php:532
 msgid "5 hours"
 msgstr "5 horas"
 
-#: classes/class-ssb-settings.php:532
+#: classes/class-ssb-settings.php:533
 msgid "6 hours"
 msgstr "6 horas"
 
-#: classes/class-ssb-settings.php:533
+#: classes/class-ssb-settings.php:534
 msgid "7 hours"
 msgstr "7 horas"
 
-#: classes/class-ssb-settings.php:534
+#: classes/class-ssb-settings.php:535
 msgid "8 hours"
 msgstr "8 horas"
 
-#: classes/class-ssb-settings.php:535
+#: classes/class-ssb-settings.php:536
 msgid "9 hours"
 msgstr "9 horas"
 
-#: classes/class-ssb-settings.php:536
+#: classes/class-ssb-settings.php:537
 msgid "10 hours"
 msgstr "10 horas"
 
-#: classes/class-ssb-settings.php:537
+#: classes/class-ssb-settings.php:538
 msgid "11 hours"
 msgstr "11 horas"
 
-#: classes/class-ssb-settings.php:538
+#: classes/class-ssb-settings.php:539
 msgid "12 hours"
 msgstr "12 horas"
 
-#: classes/class-ssb-settings.php:539
+#: classes/class-ssb-settings.php:540
 msgid "13 hours"
 msgstr "13 horas"
 
-#: classes/class-ssb-settings.php:540
+#: classes/class-ssb-settings.php:541
 msgid "14 hours"
 msgstr "14 horas"
 
-#: classes/class-ssb-settings.php:541
+#: classes/class-ssb-settings.php:542
 msgid "15 hours"
 msgstr "15 horas"
 
-#: classes/class-ssb-settings.php:542
+#: classes/class-ssb-settings.php:543
 msgid "16 hours"
 msgstr "16 horas"
 
-#: classes/class-ssb-settings.php:543
+#: classes/class-ssb-settings.php:544
 msgid "17 hours"
 msgstr "17 horas"
 
-#: classes/class-ssb-settings.php:544
+#: classes/class-ssb-settings.php:545
 msgid "18 hours"
 msgstr "18 horas"
 
-#: classes/class-ssb-settings.php:545
+#: classes/class-ssb-settings.php:546
 msgid "19 hours"
 msgstr "19 horas"
 
-#: classes/class-ssb-settings.php:546
+#: classes/class-ssb-settings.php:547
 msgid "20 hours"
 msgstr "20 horas"
 
-#: classes/class-ssb-settings.php:547
+#: classes/class-ssb-settings.php:548
 msgid "21 hours"
 msgstr "21 horas"
 
-#: classes/class-ssb-settings.php:548
+#: classes/class-ssb-settings.php:549
 msgid "22 hours"
 msgstr "22 horas"
 
-#: classes/class-ssb-settings.php:549
+#: classes/class-ssb-settings.php:550
 msgid "23 hours"
 msgstr "23 horas"
 
-#: classes/class-ssb-settings.php:550
+#: classes/class-ssb-settings.php:551
 msgid "24 hours"
 msgstr "24 horas"
 
-#: classes/class-ssb-settings.php:557
+#: classes/class-ssb-settings.php:558
 #: src/components/sections/SsbAdvancedTab.jsx:73
 msgid "Open Graph Tags"
 msgstr "Etiquetas de Open Graph"
 
-#: classes/class-ssb-settings.php:565
+#: classes/class-ssb-settings.php:566
 #: src/components/sections/SsbAdvancedTab.jsx:80
 msgid "Remove Settings on Uninstall"
 msgstr "Eliminar configuraciones al desinstalar"
 
-#: classes/class-ssb-settings.php:569
+#: classes/class-ssb-settings.php:570
 #. translators: %1$s is the opening span tag, %2$s is the closing span tag.
+#, php-format
 msgid ""
 "%1$s This tool will remove all Simple Social Button settings upon "
 "uninstall.%2$s"
@@ -827,13 +918,14 @@ msgstr ""
 "%1$s Esta herramienta eliminará todas las configuraciones de Simple Social "
 "Button al desinstalar.%2$s"
 
-#: classes/class-ssb-settings.php:577
+#: classes/class-ssb-settings.php:578
 #: src/components/sections/SsbAdvancedTab.jsx:88
 msgid "Factory Reset"
 msgstr "Restablecimiento de fábrica"
 
-#: classes/class-ssb-settings.php:581
+#: classes/class-ssb-settings.php:582
 #. translators: %1$s is the opening span tag, %2$s is the closing span tag.
+#, php-format
 msgid ""
 "%1$s Enable to reset all settings made by Simple Social Buttons upon "
 "saving.%2$s"
@@ -841,43 +933,44 @@ msgstr ""
 "%1$s Habilitar para restablecer todas las configuraciones realizadas por "
 "Simple Social Buttons al guardar.%2$s"
 
-#: classes/class-ssb-settings.php:590
+#: classes/class-ssb-settings.php:591
 #. translators: %1$s is the opening h4 tag, %2$s is the closing h4 tag, %3$s is the opening anchor tag, %4$s is the closing anchor tag.
+#, php-format
 msgid "%1$sFacebook App%2$s %3$show to make App%4$s"
 msgstr "%1$sAplicación de Facebook%2$s %3$show para hacer App%4$s"
 
-#: classes/class-ssb-settings.php:597
+#: classes/class-ssb-settings.php:598
 msgid "Facebook App ID:"
 msgstr "ID de la aplicación de Facebook:"
 
-#: classes/class-ssb-settings.php:604
+#: classes/class-ssb-settings.php:605
 msgid "Facebook App Secret:"
 msgstr "Secreto de la aplicación de Facebook:"
 
-#: classes/class-ssb-settings.php:610
+#: classes/class-ssb-settings.php:611
 #: src/components/sections/SsbAdvancedTab.jsx:99
 msgid "Custom CSS"
 msgstr "CSS personalizado"
 
-#: classes/class-ssb-settings.php:617
+#: classes/class-ssb-settings.php:618
 #: src/components/sections/SsbAdvancedTab.jsx:107
 msgid "Custom JS"
 msgstr "JS personalizado"
 
-#: classes/class-ssb-settings.php:636
+#: classes/class-ssb-settings.php:637
 msgid "Icon Style"
 msgstr "Estilo del icono"
 
-#: classes/class-ssb-settings.php:652
+#: classes/class-ssb-settings.php:653
 msgid "Positions"
 msgstr "Posiciones"
 
-#: classes/class-ssb-settings.php:666
+#: classes/class-ssb-settings.php:667
 #: src/components/widgets/SsbGoProSection.jsx:24
 msgid "Want to Show Social Sharing Buttons on Your Media?"
 msgstr "¿Quieres mostrar botones de compartir en redes sociales en tu contenido?"
 
-#: classes/class-ssb-settings.php:670
+#: classes/class-ssb-settings.php:671
 msgid ""
 "Simple Social Buttons Pro lets you display share buttons directly on images "
 "and photos\n"
@@ -898,12 +991,12 @@ msgstr ""
 "\t\t\t\t\t\t\tEs una forma fácil de convertir cada imagen en una "
 "oportunidad para compartir y generar más tráfico."
 
-#: classes/class-ssb-settings.php:684
+#: classes/class-ssb-settings.php:685
 #: src/components/widgets/SsbGoProSection.jsx:29
 msgid "Want Smart Popups That Trigger at the Right Moment?"
 msgstr "¿Quieres popups inteligentes que se activen en el momento adecuado?"
 
-#: classes/class-ssb-settings.php:688
+#: classes/class-ssb-settings.php:689
 msgid ""
 "Simple Social Buttons Pro lets you create a custom share popup with your "
 "own title and message,\n"
@@ -924,12 +1017,12 @@ msgstr ""
 "\t\t\t\t\t\t\tEs una forma inteligente de captar la atención de los "
 "visitantes justo cuando es más probable que compartan."
 
-#: classes/class-ssb-settings.php:702
+#: classes/class-ssb-settings.php:703
 #: src/components/widgets/SsbGoProSection.jsx:34
 msgid "Want Advanced Fly In Animations That Drive More Shares?"
 msgstr "¿Quieres animaciones avanzadas que aparezcan y generen más compartidos?"
 
-#: classes/class-ssb-settings.php:706
+#: classes/class-ssb-settings.php:707
 msgid ""
 "Simple Social Buttons Pro lets you create a custom Fly In box with your own "
 "title and message,\n"
@@ -950,15 +1043,17 @@ msgstr ""
 "\t\t\t\t\t\t\tEs una excelente manera de incitar a los visitantes a "
 "compartir justo cuando están más comprometidos."
 
-#: classes/class-ssb-settings.php:817
+#: classes/class-ssb-settings.php:819
 #. translators: %1$s is the opening anchor tag, %2$s is the closing anchor tag.
+#, php-format
 msgid "Free support is available on the %1$s plugin support forums%2$s."
 msgstr ""
 "El soporte gratuito está disponible en los foros de soporte del %1$s "
 "plugin%2$s."
 
-#: classes/class-ssb-settings.php:825
+#: classes/class-ssb-settings.php:827
 #. translators: %1$s is the opening anchor tag, %2$s is the closing anchor tag.
+#, php-format
 msgid ""
 "For premium features, add-ons and priority email support, %1$s upgrade to "
 "pro%2$s."
@@ -966,44 +1061,44 @@ msgstr ""
 "Para funciones premium, complementos y soporte por correo electrónico "
 "prioritario, %1$s actualiza a pro%2$s."
 
-#: classes/class-ssb-settings.php:836
-#: src/components/Help.jsx:107
+#: classes/class-ssb-settings.php:838
+#: src/components/Help.jsx:126
 msgid "Download Log File"
 msgstr "Descargar archivo de registro"
 
-#: classes/class-ssb-settings.php:916
+#: classes/class-ssb-settings.php:918
 #: src/components/ImportExport.jsx:92
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 "Falló la verificación de seguridad. Por favor, actualiza la página e "
 "intenta de nuevo."
 
-#: classes/class-ssb-settings.php:926
+#: classes/class-ssb-settings.php:928
 #: src/components/ImportExport.jsx:93
 msgid "You do not have permission to import settings."
 msgstr "No tienes permiso para importar configuraciones."
 
-#: classes/class-ssb-settings.php:940
+#: classes/class-ssb-settings.php:942
 #: src/components/ImportExport.jsx:94
 msgid "No file uploaded or upload failed."
 msgstr "No se subió ningún archivo o la carga falló."
 
-#: classes/class-ssb-settings.php:951
+#: classes/class-ssb-settings.php:953
 msgid "The uploaded file is too large."
 msgstr "El archivo subido es demasiado grande."
 
-#: classes/class-ssb-settings.php:963
+#: classes/class-ssb-settings.php:965
 msgid "Please upload a valid JSON export file."
 msgstr "Por favor, sube un archivo de exportación JSON válido."
 
-#: classes/class-ssb-settings.php:977
+#: classes/class-ssb-settings.php:979
 #: src/components/ImportExport.jsx:95
 msgid "Invalid JSON file. Please upload a valid SSB export file."
 msgstr ""
 "Archivo JSON no válido. Por favor, sube un archivo de exportación SSB "
 "válido."
 
-#: classes/class-ssb-settings.php:984
+#: classes/class-ssb-settings.php:986
 #: src/components/ImportExport.jsx:96
 msgid ""
 "Invalid file format. This does not appear to be a Simple Social Buttons "
@@ -1012,7 +1107,7 @@ msgstr ""
 "Formato de archivo no válido. Esto no parece ser un archivo de exportación "
 "de Simple Social Buttons."
 
-#: classes/class-ssb-settings.php:1027
+#: classes/class-ssb-settings.php:1029
 msgid "Settings imported successfully."
 msgstr "Configuraciones importadas con éxito."
 
@@ -1104,7 +1199,7 @@ msgstr "Título:"
 
 #: inc/ssb-widget-fields.php:35
 #: inc/ssb-widget-fields.php:103
-#: simple-social-buttons.php:2147
+#: simple-social-buttons.php:2248
 #: src/components/sections/SsbThemesSection.jsx:73
 #: src/utils/constants.js:129
 msgid "Facebook"
@@ -1122,8 +1217,8 @@ msgstr "YouTube"
 
 #: inc/ssb-widget-fields.php:71
 #: inc/ssb-widget-fields.php:394
-#: simple-social-buttons.php:2429
-#: simple-social-buttons.php:2439
+#: simple-social-buttons.php:2516
+#: simple-social-buttons.php:2526
 #: src/utils/constants.js:128
 msgid "Pinterest"
 msgstr "Pinterest"
@@ -1135,8 +1230,8 @@ msgstr "Instagram"
 
 #: inc/ssb-widget-fields.php:95
 #: inc/ssb-widget-fields.php:523
-#: simple-social-buttons.php:2568
-#: simple-social-buttons.php:2577
+#: simple-social-buttons.php:2599
+#: simple-social-buttons.php:2608
 #: src/utils/constants.js:132
 msgid "WhatsApp"
 msgstr "WhatsApp"
@@ -1260,262 +1355,264 @@ msgstr "Texto del botón de WhatsApp:"
 msgid "WhatsApp Mobile Number:"
 msgstr "Número de móvil de WhatsApp:"
 
-#: simple-social-buttons.php:452
-#: simple-social-buttons.php:453
+#: simple-social-buttons.php:469
+#: simple-social-buttons.php:470
 msgid "Activate"
 msgstr "Activar"
 
-#: simple-social-buttons.php:539
+#: simple-social-buttons.php:556
 #. translators: %1$s: opening anchor tag, %2$s: closing anchor tag, %3$s: opening span tag, %4$s: closing span tag.
+#, php-format
 msgid "%1$s %3$s Upgrade Pro %4$s %2$s"
 msgstr "%1$s %3$s Actualizar Pro %4$s %2$s"
 
-#: simple-social-buttons.php:968
+#: simple-social-buttons.php:1025
 #. translators: %d: interval in hours.
+#, php-format
 msgid "SSB Internal Share Flush (every %d hours)"
 msgstr "SSB Internal Share Flush (cada %d horas)"
 
-#: simple-social-buttons.php:1410
+#: simple-social-buttons.php:1473
 msgid "Hide social sharing bar"
 msgstr "Ocultar barra de compartir en redes sociales"
 
-#: simple-social-buttons.php:1411
+#: simple-social-buttons.php:1474
 msgid "Show social sharing bar"
 msgstr "Mostrar barra de compartir en redes sociales"
 
-#: simple-social-buttons.php:2130
-#: simple-social-buttons.php:2145
+#: simple-social-buttons.php:2231
+#: simple-social-buttons.php:2246
 msgid "Facebook Share"
 msgstr "Compartir en Facebook"
 
-#: simple-social-buttons.php:2136
-#: simple-social-buttons.php:2374
-#: simple-social-buttons.php:3082
+#: simple-social-buttons.php:2237
+#: simple-social-buttons.php:2469
+#: simple-social-buttons.php:3060
 #: src/components/sections/SsbThemesSection.jsx:35
 #: src/components/sections/SsbThemesSection.jsx:57
 msgid "Share"
 msgstr "Compartir"
 
-#: simple-social-buttons.php:2162
-#: simple-social-buttons.php:2177
+#: simple-social-buttons.php:2263
+#: simple-social-buttons.php:2278
 msgid "Bluesky Share"
 msgstr "Compartir en Bluesky"
 
-#: simple-social-buttons.php:2169
-#: simple-social-buttons.php:2179
+#: simple-social-buttons.php:2270
+#: simple-social-buttons.php:2280
 #: src/utils/constants.js:139
 msgid "Bluesky"
 msgstr "Bluesky"
 
-#: simple-social-buttons.php:2193
-#: simple-social-buttons.php:2208
+#: simple-social-buttons.php:2294
+#: simple-social-buttons.php:2309
 msgid "Telegram Share"
 msgstr "Compartir en Telegram"
 
-#: simple-social-buttons.php:2200
-#: simple-social-buttons.php:2210
+#: simple-social-buttons.php:2301
+#: simple-social-buttons.php:2311
 #: src/utils/constants.js:140
 msgid "Telegram"
 msgstr "Telegram"
 
-#: simple-social-buttons.php:2239
+#: simple-social-buttons.php:2340
 msgid "threads Share"
 msgstr "Compartir en threads"
 
-#: simple-social-buttons.php:2247
-#: simple-social-buttons.php:2257
+#: simple-social-buttons.php:2348
+#: simple-social-buttons.php:2358
 #: src/utils/constants.js:141
 msgid "Threads"
 msgstr "Threads"
 
-#: simple-social-buttons.php:2255
+#: simple-social-buttons.php:2356
 msgid "Threads Share"
 msgstr "Compartir en Threads"
 
-#: simple-social-buttons.php:2276
-#: simple-social-buttons.php:2293
+#: simple-social-buttons.php:2376
+#: simple-social-buttons.php:2393
 msgid "Twitter/X Share"
 msgstr "Compartir en Twitter/X"
 
-#: simple-social-buttons.php:2282
-#: simple-social-buttons.php:2284
+#: simple-social-buttons.php:2382
+#: simple-social-buttons.php:2384
 #: src/components/sections/SsbThemesSection.jsx:45
 msgid "Post"
 msgstr "Publicar"
 
-#: simple-social-buttons.php:2295
+#: simple-social-buttons.php:2395
 #: src/components/sections/SsbSocialTab.jsx:60
 #: src/components/sections/SsbThemesSection.jsx:78
 #: src/utils/constants.js:127
 msgid "Twitter/X"
 msgstr "Twitter/X"
 
-#: simple-social-buttons.php:2309
+#: simple-social-buttons.php:2409
 msgid "Copy"
 msgstr "Copiar"
 
-#: simple-social-buttons.php:2319
-#: simple-social-buttons.php:2335
+#: simple-social-buttons.php:2414
+#: simple-social-buttons.php:2430
 #: src/utils/constants.js:136
 msgid "Copy Link"
 msgstr "Copiar enlace"
 
-#: simple-social-buttons.php:2339
+#: simple-social-buttons.php:2434
 msgid "Copied"
 msgstr "Copiado"
 
-#: simple-social-buttons.php:2364
-#: simple-social-buttons.php:2383
+#: simple-social-buttons.php:2459
+#: simple-social-buttons.php:2478
 msgid "LinkedIn Share"
 msgstr "Compartir en LinkedIn"
 
-#: simple-social-buttons.php:2385
+#: simple-social-buttons.php:2480
 #: src/components/sections/SsbThemesSection.jsx:83
 #: src/utils/constants.js:130
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
-#: simple-social-buttons.php:2422
-#: simple-social-buttons.php:2436
+#: simple-social-buttons.php:2509
+#: simple-social-buttons.php:2523
 msgid "Pinterest Share"
 msgstr "Compartir en Pinterest"
 
-#: simple-social-buttons.php:2453
+#: simple-social-buttons.php:2540
 msgid "Shares"
 msgstr "Compartidos"
 
-#: simple-social-buttons.php:2514
-#: simple-social-buttons.php:2531
+#: simple-social-buttons.php:2555
+#: simple-social-buttons.php:2572
 msgid "Reddit Share"
 msgstr "Compartir en Reddit"
 
-#: simple-social-buttons.php:2522
-#: simple-social-buttons.php:2533
+#: simple-social-buttons.php:2563
+#: simple-social-buttons.php:2574
 #: src/utils/constants.js:131
 msgid "Reddit"
 msgstr "Reddit"
 
-#: simple-social-buttons.php:2561
-#: simple-social-buttons.php:2575
+#: simple-social-buttons.php:2592
+#: simple-social-buttons.php:2606
 msgid "WhatsApp Share"
 msgstr "Compartir en WhatsApp"
 
-#: simple-social-buttons.php:2640
-#: simple-social-buttons.php:2653
+#: simple-social-buttons.php:2620
+#: simple-social-buttons.php:2633
 msgid "Viber Share"
 msgstr "Compartir en Viber"
 
-#: simple-social-buttons.php:2644
+#: simple-social-buttons.php:2624
 msgid "Viber icon"
 msgstr "icono de Viber"
 
-#: simple-social-buttons.php:2646
-#: simple-social-buttons.php:2655
+#: simple-social-buttons.php:2626
+#: simple-social-buttons.php:2635
 #: src/utils/constants.js:133
 msgid "Viber"
 msgstr "Viber"
 
-#: simple-social-buttons.php:2671
-#: simple-social-buttons.php:2687
+#: simple-social-buttons.php:2650
+#: simple-social-buttons.php:2666
 msgid "Facebook Messenger Share"
 msgstr "Compartir en Facebook Messenger"
 
-#: simple-social-buttons.php:2681
-#: simple-social-buttons.php:2689
+#: simple-social-buttons.php:2660
+#: simple-social-buttons.php:2668
 #: src/utils/constants.js:134
 msgid "Messenger"
 msgstr "Messenger"
 
-#: simple-social-buttons.php:2704
-#: simple-social-buttons.php:2719
+#: simple-social-buttons.php:2682
+#: simple-social-buttons.php:2697
 msgid "Share through Email"
 msgstr "Compartir por Correo Electrónico"
 
-#: simple-social-buttons.php:2730
+#: simple-social-buttons.php:2708
 msgid "Print The Post"
 msgstr "Imprimir la Publicación"
 
-#: simple-social-buttons.php:2748
-#: simple-social-buttons.php:2763
+#: simple-social-buttons.php:2726
+#: simple-social-buttons.php:2741
 #: src/utils/constants.js:137
 msgid "Print"
 msgstr "Imprimir"
 
-#: simple-social-buttons.php:2761
+#: simple-social-buttons.php:2739
 msgid "Print Share"
 msgstr "Imprimir Compartir"
 
+#: simple-social-buttons.php:2754
 #: simple-social-buttons.php:2776
-#: simple-social-buttons.php:2798
 msgid "Tumblr Share"
 msgstr "Compartir en Tumblr"
 
-#: simple-social-buttons.php:2791
-#: simple-social-buttons.php:2799
+#: simple-social-buttons.php:2769
+#: simple-social-buttons.php:2777
 #: src/utils/constants.js:138
 msgid "Tumblr"
 msgstr "Tumblr"
 
-#: simple-social-buttons.php:2817
-#: simple-social-buttons.php:2831
+#: simple-social-buttons.php:2795
+#: simple-social-buttons.php:2809
 msgid "Line Share"
 msgstr "Compartir en Line"
 
-#: simple-social-buttons.php:2824
-#: simple-social-buttons.php:2831
+#: simple-social-buttons.php:2802
+#: simple-social-buttons.php:2809
 #: src/utils/constants.js:142
 msgid "Line"
 msgstr "Line"
 
-#: simple-social-buttons.php:2846
-#: simple-social-buttons.php:2855
+#: simple-social-buttons.php:2824
+#: simple-social-buttons.php:2833
 msgid "Mastodon Share"
 msgstr "Compartir en Mastodon"
 
-#: simple-social-buttons.php:2851
-#: simple-social-buttons.php:2855
+#: simple-social-buttons.php:2829
+#: simple-social-buttons.php:2833
 #: src/utils/constants.js:143
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: simple-social-buttons.php:2867
-#: simple-social-buttons.php:2879
+#: simple-social-buttons.php:2845
+#: simple-social-buttons.php:2857
 msgid "VK Share"
 msgstr "VK Compartir"
 
-#: simple-social-buttons.php:2875
-#: simple-social-buttons.php:2879
+#: simple-social-buttons.php:2853
+#: simple-social-buttons.php:2857
 #: src/utils/constants.js:144
 msgid "VK"
 msgstr "VK"
 
-#: simple-social-buttons.php:2896
-#: simple-social-buttons.php:2905
+#: simple-social-buttons.php:2874
+#: simple-social-buttons.php:2883
 msgid "Snapchat Share"
 msgstr "Compartir en Snapchat"
 
-#: simple-social-buttons.php:2899
-#: simple-social-buttons.php:2907
+#: simple-social-buttons.php:2877
+#: simple-social-buttons.php:2885
 #: src/components/sections/SsbSocialTab.jsx:121
 #: src/utils/constants.js:145
 msgid "Snapchat"
 msgstr "Snapchat"
 
-#: simple-social-buttons.php:3069
-#: simple-social-buttons.php:3078
-#: simple-social-buttons.php:3225
+#: simple-social-buttons.php:3047
+#: simple-social-buttons.php:3056
+#: simple-social-buttons.php:3204
 msgid "More share options"
 msgstr "Más opciones de compartir"
 
-#: simple-social-buttons.php:3081
+#: simple-social-buttons.php:3059
 msgid "Close"
 msgstr "Cerrar"
 
-#: simple-social-buttons.php:3326
+#: simple-social-buttons.php:3306
 msgid "Simple Social Buttons 2.0 (Relaunched)"
 msgstr "Botones Sociales Simples 2.0 (Relanzado)"
 
-#: simple-social-buttons.php:3329
+#: simple-social-buttons.php:3309
 msgid ""
 "Simple Social Buttons had 50,000 Active installs and It was abondoned and "
 "rarely updated since last 5 years.<br />\n"
@@ -1550,60 +1647,53 @@ msgstr ""
 "href=\"https://WPBrigade.com/contact/?utm_source=simple-social-buttons-lite\""
 " target=\"_blank\">informa</a> cualquier problema que veas en el plugin."
 
-#: assets/js/blocks.editor.js:2
+#: blocks/click-to-tweet/index.js:59
+msgid "Enter your content ..."
+msgstr "Introduce tu contenido ..."
+
 #: blocks/click-to-tweet/settings.js:23
 #: blocks/shortcode/settings.js:23
 msgid "Theme"
 msgstr "Tema"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:38
 msgid "select the style for click to post "
 msgstr "selecciona el estilo para hacer clic y publicar "
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:45
 msgid "Content"
 msgstr "Contenido"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:51
 msgid "Quote Content"
 msgstr "Contenido de la cita"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:53
 msgid "This text will be shown to the user."
 msgstr "Este texto se mostrará al usuario."
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:57
 msgid "Tweet Content"
 msgstr "Contenido del Tweet"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:59
 msgid "This text will be tweet . if empty Quote content will be used."
 msgstr ""
 "Este texto será tuiteado. Si está vacío, se utilizará el contenido de la "
 "cita."
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:66
 msgid " Configuration"
 msgstr " Configuración"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:72
 msgid "Show Tweet Button"
 msgstr "Mostrar botón de Tweet"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:77
 msgid "Include Page/post Link"
 msgstr "Incluir enlace de página/publicación"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:80
 msgid ""
 "\n"
@@ -1614,12 +1704,10 @@ msgstr ""
 " El enlace a esta publicación se añadirá al Tweet. tenemos un filtro si "
 "deseas modificarlo `ssb_ctt_url`."
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:83
 msgid "Include via @username"
 msgstr "Incluir a través de @username"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/click-to-tweet/settings.js:86
 msgid ""
 "\n"
@@ -1629,27 +1717,30 @@ msgstr ""
 "El nombre de usuario de Twitter de la pestaña Avanzadas de la configuración "
 "de SSB se añadirá al final del Tweet con el texto “via @username”."
 
-#: assets/js/blocks.editor.js:2
-#: blocks/click-to-tweet/index.js:59
-msgid "Enter your content ..."
-msgstr "Introduce tu contenido ..."
+#: blocks/shortcode/index.js:25
+msgid "Align Left"
+msgstr "Alinear a la Izquierda"
 
-#: assets/js/blocks.editor.js:2
+#: blocks/shortcode/index.js:30
+msgid "Align Center"
+msgstr "Alinear al Centro"
+
+#: blocks/shortcode/index.js:35
+msgid "Align Right"
+msgstr "Alinear a la Derecha"
+
 #: blocks/shortcode/settings.js:44
 msgid "Configuration"
 msgstr "Configuración"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/shortcode/settings.js:50
 msgid "Share Counter"
 msgstr "Contador de Compartidos"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/shortcode/settings.js:58
 msgid "Total Counts"
 msgstr "Total de Contadores"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/shortcode/settings.js:68
 msgid ""
 "Supported Networks: "
@@ -1660,25 +1751,9 @@ msgstr ""
 "twitter,pinterest,fbshare,linkedin,reddit,whatsapp,viber,messenger,email,"
 "copylink,print,tumblr,bluesky,telegram,threads,line,mastodon,vk,snapchat"
 
-#: assets/js/blocks.editor.js:2
 #: blocks/shortcode/settings.js:70
 msgid "Order"
 msgstr "Orden"
-
-#: assets/js/blocks.editor.js:2
-#: blocks/shortcode/index.js:25
-msgid "Align Left"
-msgstr "Alinear a la Izquierda"
-
-#: assets/js/blocks.editor.js:2
-#: blocks/shortcode/index.js:30
-msgid "Align Center"
-msgstr "Alinear al Centro"
-
-#: assets/js/blocks.editor.js:2
-#: blocks/shortcode/index.js:35
-msgid "Align Right"
-msgstr "Alinear a la Derecha"
 
 #: src/components/ErrorBoundary.jsx:30
 msgid "Settings Error"
@@ -1720,17 +1795,17 @@ msgstr "Hecho"
 msgid "Enter a whole number of pixels from 1 to 999. The value was adjusted."
 msgstr "Introduce un número entero de píxeles entre 1 y 999. El valor fue ajustado."
 
-#: src/components/form-fields/SsbSelectField.jsx:265
+#: src/components/form-fields/SsbSelectField.jsx:272
 msgid "Select..."
 msgstr "Seleccionar..."
 
-#: src/components/Help.jsx:29
+#: src/components/Help.jsx:50
 msgid "Simple Social Buttons Log File Downloaded Successfully!"
 msgstr "¡Archivo de registro de Simple Social Buttons descargado con éxito!"
 
-#: src/components/Help.jsx:41
+#: src/components/Help.jsx:63
 #: src/components/ImportExport.jsx:241
-#: src/index.js:598
+#: src/index.js:696
 msgid ""
 "<strong>Simple Social Buttons</strong> by <strong><a "
 "href=\"https://wpbrigade.com/?utm_source=simple-social-buttons-lite&utm_"
@@ -1752,15 +1827,17 @@ msgstr ""
 "y <strong>Pinterest</strong>. Esto lo convierte en el plugin de compartir "
 "en redes sociales más flexible para todos."
 
-#: src/components/Help.jsx:47
+#: src/components/Help.jsx:69
 msgid "Help & Troubleshooting"
 msgstr "Ayuda y solución de problemas"
 
-#: src/components/Help.jsx:52
+#: src/components/Help.jsx:74
+#, js-format
 msgid "Free support is available on the %splugin support forums%s."
 msgstr "El soporte gratuito está disponible en los %sforos de soporte del plugin%s."
 
-#: src/components/Help.jsx:66
+#: src/components/Help.jsx:88
+#, js-format
 msgid ""
 "For premium features, add-ons and priority email support, %supgrade to "
 "pro%s."
@@ -1768,7 +1845,8 @@ msgstr ""
 "Para funciones premium, complementos y soporte por correo electrónico "
 "prioritario, %supgrade a pro%s."
 
-#: src/components/Help.jsx:80
+#: src/components/Help.jsx:102
+#, js-format
 msgid "Found a bug or have a feature request? Please submit an issue %shere!%s"
 msgstr ""
 "¿Has encontrado un error o tienes una solicitud de función? Por favor, "
@@ -2136,9 +2214,9 @@ msgstr ""
 msgid "Dismiss this notice."
 msgstr "Descartar este aviso."
 
-#: src/components/SsbStickySaveBar.jsx:305
-#: src/index.js:689
-#: src/index.js:704
+#: src/components/SsbStickySaveBar.jsx:114
+#: src/index.js:770
+#: src/index.js:785
 msgid "Dismiss"
 msgstr "Descartar"
 
@@ -2224,6 +2302,54 @@ msgstr "No se pudo activar el plugin."
 msgid "Click here to Activate Pro"
 msgstr "Haz clic aquí para activar Pro"
 
+#: src/components/widgets/SsbMcpWidget.jsx:16
+msgid ""
+"Example: 3 pages dropped, mostly from Google organic. Biggest fall is on "
+"your pricing page."
+msgstr ""
+"Ejemplo: 3 páginas cayeron, principalmente de Google orgánico. La mayor "
+"caída está en tu página de precios."
+
+#: src/components/widgets/SsbMcpWidget.jsx:20
+msgid "Example: Organic search brings the most purchases, followed by email."
+msgstr "Ejemplo: La búsqueda orgánica trae más compras, seguida de email."
+
+#: src/components/widgets/SsbMcpWidget.jsx:24
+msgid "Example: Your top post this month more than doubled its views."
+msgstr "Ejemplo: Tu publicación más popular este mes más que duplicó sus vistas."
+
+#: src/components/widgets/SsbMcpWidget.jsx:28
+msgid ""
+"Example: Visits are up, most new readers came from Google, and mobile grew "
+"fastest."
+msgstr ""
+"Ejemplo: Las visitas han aumentado, la mayoría de los nuevos lectores "
+"vinieron de Google, y el móvil creció más rápido."
+
+#: src/components/widgets/SsbMcpWidget.jsx:143
+msgid "Ask your Google Analytics anything, in plain English."
+msgstr "Pregúntale a Google Analytics lo que quieras, en inglés sencillo."
+
+#: src/components/widgets/SsbMcpWidget.jsx:169
+msgid "Analytify MCP is answering"
+msgstr "Analytify MCP está respondiendo"
+
+#: src/components/widgets/SsbMcpWidget.jsx:183
+msgid "Claude, ChatGPT and other AI apps"
+msgstr "Claude, ChatGPT y otras aplicaciones de IA"
+
+#: src/components/widgets/SsbMcpWidget.jsx:186
+msgid "Works with top AI apps · No install"
+msgstr "Funciona con las mejores aplicaciones de IA · Sin instalación"
+
+#: src/components/widgets/SsbMcpWidget.jsx:191
+msgid "See What You Can Ask"
+msgstr "Ve lo que puedes preguntar"
+
+#: src/components/widgets/SsbMcpWidget.jsx:196
+msgid "Pro from $8.25/mo, billed yearly"
+msgstr "Pro desde 8,25 €/mes, facturado anualmente"
+
 #: src/components/widgets/SsbNewsletterWidget.jsx:74
 msgid "Please enter your email."
 msgstr "Por favor, introduce tu correo electrónico."
@@ -2249,24 +2375,34 @@ msgstr "Por favor, inténtalo de nuevo."
 msgid "Newsletter"
 msgstr "Boletín"
 
-#: src/components/widgets/SsbNewsletterWidget.jsx:169
+#: src/components/widgets/SsbNewsletterWidget.jsx:136
+msgid "WordPress guides and plugin updates, about once a month."
+msgstr ""
+"Guías de WordPress y actualizaciones de plugins, aproximadamente una vez al "
+"mes."
+
+#: src/components/widgets/SsbNewsletterWidget.jsx:152
+msgid "Name (optional)"
+msgstr "Nombre (opcional)"
+
+#: src/components/widgets/SsbNewsletterWidget.jsx:170
 msgid "Subscribing"
 msgstr "Suscribiéndose"
 
-#: src/components/widgets/SsbNewsletterWidget.jsx:170
+#: src/components/widgets/SsbNewsletterWidget.jsx:171
 msgid "Subscribe"
 msgstr "Suscribirse"
 
-#: src/components/widgets/SsbNewsletterWidget.jsx:183
-#: src/components/widgets/SsbNewsletterWidget.jsx:205
+#: src/components/widgets/SsbNewsletterWidget.jsx:184
+#: src/components/widgets/SsbNewsletterWidget.jsx:206
 msgid "Dismiss notice"
 msgstr "Descartar aviso"
 
-#: src/components/widgets/SsbSidebar.jsx:36
+#: src/components/widgets/SsbSidebar.jsx:40
 msgid "Upgrade to Pro!"
 msgstr "¡Actualiza a Pro!"
 
-#: src/components/widgets/SsbSidebar.jsx:38
+#: src/components/widgets/SsbSidebar.jsx:42
 msgid ""
 "Unlock premium features designed to help you increase engagement, boost "
 "visibility, and save time."
@@ -2274,99 +2410,99 @@ msgstr ""
 "Desbloquea funciones premium diseñadas para ayudarte a aumentar la "
 "participación, mejorar la visibilidad y ahorrar tiempo."
 
-#: src/components/widgets/SsbSidebar.jsx:48
+#: src/components/widgets/SsbSidebar.jsx:52
 msgid "Unlimited Websites:"
 msgstr "Sitios web ilimitados:"
 
-#: src/components/widgets/SsbSidebar.jsx:49
+#: src/components/widgets/SsbSidebar.jsx:53
 msgid "Use SSB Pro across all your sites (no limits)"
 msgstr "Usa SSB Pro en todos tus sitios (sin límites)"
 
-#: src/components/widgets/SsbSidebar.jsx:52
+#: src/components/widgets/SsbSidebar.jsx:56
 msgid "Priority Support:"
 msgstr "Soporte prioritario:"
 
-#: src/components/widgets/SsbSidebar.jsx:53
+#: src/components/widgets/SsbSidebar.jsx:57
 msgid "Get fast, friendly help from our expert support team when you need it."
 msgstr ""
 "Obtén ayuda rápida y amigable de nuestro equipo de soporte experto cuando "
 "la necesites."
 
-#: src/components/widgets/SsbSidebar.jsx:56
+#: src/components/widgets/SsbSidebar.jsx:60
 msgid "1 Year of Updates:"
 msgstr "1 año de actualizaciones:"
 
-#: src/components/widgets/SsbSidebar.jsx:57
+#: src/components/widgets/SsbSidebar.jsx:61
 msgid "Stay secure and compatible with the latest releases."
 msgstr "Mantente seguro y compatible con las últimas versiones."
 
-#: src/components/widgets/SsbSidebar.jsx:60
+#: src/components/widgets/SsbSidebar.jsx:64
 msgid "No Coding Required:"
 msgstr "No se requiere programación:"
 
-#: src/components/widgets/SsbSidebar.jsx:61
+#: src/components/widgets/SsbSidebar.jsx:65
 msgid "Set up and customize buttons effortlessly from the dashboard."
 msgstr "Configura y personaliza botones sin esfuerzo desde el panel de control."
 
-#: src/components/widgets/SsbSidebar.jsx:64
+#: src/components/widgets/SsbSidebar.jsx:68
 msgid "Quick & Flexible Button Placement:"
 msgstr "Colocación Rápida y Flexible de Botones:"
 
-#: src/components/widgets/SsbSidebar.jsx:65
+#: src/components/widgets/SsbSidebar.jsx:69
 msgid "Add buttons exactly where you want: posts, pages, or custom locations."
 msgstr ""
 "Añade botones exactamente donde quieras: publicaciones, páginas o "
 "ubicaciones personalizadas."
 
-#: src/components/widgets/SsbSidebar.jsx:68
+#: src/components/widgets/SsbSidebar.jsx:72
 msgid "Fully Responsive Design:"
 msgstr "Diseño Totalmente Adaptable:"
 
-#: src/components/widgets/SsbSidebar.jsx:69
+#: src/components/widgets/SsbSidebar.jsx:73
 msgid "Your social buttons look great on desktop, tablet, and mobile."
 msgstr "Tus botones sociales se ven geniales en escritorio, tabletas y móviles."
 
-#: src/components/widgets/SsbSidebar.jsx:72
+#: src/components/widgets/SsbSidebar.jsx:76
 msgid "Ongoing Feature Improvements:"
 msgstr "Mejoras Continuas de Funciones:"
 
-#: src/components/widgets/SsbSidebar.jsx:73
+#: src/components/widgets/SsbSidebar.jsx:77
 msgid "Regular updates with new features and performance enhancements."
 msgstr "Actualizaciones regulares con nuevas funciones y mejoras de rendimiento."
 
-#: src/components/widgets/SsbSidebar.jsx:82
+#: src/components/widgets/SsbSidebar.jsx:86
 msgid "Get up to"
 msgstr "Obtén hasta"
 
-#: src/components/widgets/SsbSidebar.jsx:82
+#: src/components/widgets/SsbSidebar.jsx:86
 msgid "50%"
 msgstr "50%"
 
-#: src/components/widgets/SsbSidebar.jsx:82
+#: src/components/widgets/SsbSidebar.jsx:86
 msgid "off your first year of Simple Social Buttons."
 msgstr "de descuento en tu primer año de Botones Sociales Simples."
 
-#: src/components/widgets/SsbSidebar.jsx:86
+#: src/components/widgets/SsbSidebar.jsx:90
 msgid "Unlock Pro Features"
 msgstr "Desbloquear Funciones Pro"
 
-#: src/components/widgets/SsbSidebar.jsx:89
+#: src/components/widgets/SsbSidebar.jsx:93
 msgid "* Discount applied automatically"
 msgstr "* Descuento aplicado automáticamente"
 
-#: src/components/widgets/SsbSidebar.jsx:92
+#: src/components/widgets/SsbSidebar.jsx:96
 msgid "Reviewer avatar"
 msgstr "Avatar del revisor"
 
-#: src/components/widgets/SsbSidebar.jsx:94
+#: src/components/widgets/SsbSidebar.jsx:98
 msgid "John"
 msgstr "Juan"
 
-#: src/components/widgets/SsbSidebar.jsx:97
+#: src/components/widgets/SsbSidebar.jsx:101
 msgid "5 star rating"
 msgstr "Valoración de 5 estrellas"
 
-#: src/components/widgets/SsbSidebar.jsx:100
+#: src/components/widgets/SsbSidebar.jsx:104
 msgid ""
 "The plug-in really works well. The developers and the creators did a good "
 "job!"
@@ -2374,38 +2510,42 @@ msgstr ""
 "¡El complemento funciona muy bien! ¡Los desarrolladores y creadores "
 "hicieron un buen trabajo!"
 
-#: src/components/widgets/SsbSidebar.jsx:111
+#: src/components/widgets/SsbSidebar.jsx:115
 msgid "Designed and Maintained by"
 msgstr "Diseñado y Mantenido por"
 
-#: src/components/widgets/SsbSidebar.jsx:113
+#: src/components/widgets/SsbSidebar.jsx:117
 msgid "Company logo"
 msgstr "Logo de la empresa"
 
-#: src/index.js:588
-msgid "Tab content not found"
-msgstr "Contenido de la pestaña no encontrado"
+#: src/index.js:276
+msgid "Settings saved, but not the custom button: it needs a label and a valid URL."
+msgstr ""
+"Configuraciones guardadas, pero no el botón personalizado: necesita una "
+"etiqueta y una URL válida."
 
-#: src/index.js:628
+#: src/index.js:317
 #: src/utils/formHelpers.js:233
 msgid "Settings saved successfully!"
 msgstr "¡Configuraciones guardadas con éxito!"
 
-#: src/index.js:646
+#: src/index.js:685
+msgid "Tab content not found"
+msgstr "Contenido de la pestaña no encontrado"
+
+#: src/index.js:727
 msgid "Loading…"
 msgstr "Cargando…"
 
-#: src/index.js:647
+#: src/index.js:728
 msgid "Try again"
 msgstr "Inténtalo de nuevo"
 
-#: src/index.js:671
-#: src/index.js:727
+#: src/index.js:752
 msgid "Saving..."
 msgstr "Guardando..."
 
-#: src/index.js:671
-#: src/index.js:726
+#: src/index.js:752
 msgid "Save Changes"
 msgstr "Guardar cambios"
 
@@ -2463,6 +2603,7 @@ msgstr ""
 
 #: src/utils/settingsManager.js:102
 #. translators: %s: HTTP status code
+#, js-format
 msgid "Unable to load settings (HTTP %s)."
 msgstr "No se pudieron cargar los ajustes (HTTP %s)."
 
@@ -2474,7 +2615,7 @@ msgstr "Datos de configuración no válidos del servidor."
 msgid "Something went wrong while loading settings."
 msgstr "Algo salió mal al cargar la configuración."
 
-#: simple-social-buttons.php:3798
+#: simple-social-buttons.php:3998
 msgctxt "Word count type. Do not translate!"
 msgid "words"
 msgstr "palabras"

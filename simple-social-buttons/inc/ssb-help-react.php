@@ -16,10 +16,7 @@ require_once SSB_PLUGIN_DIR . 'classes/class-ssb-logs.php';
 
 $ssb_settings_api = new Ssb_Settings_Structure();
 echo '<div class="wrap">';
-if ( class_exists( 'Ssb_Pro_React_Admin' ) || ! class_exists( 'Simple_Social_Buttons_Pro' ) ) {
-	Ssb_Settings_Structure::ssb_banner_content();
-}
-echo '</div>';
+$GLOBALS['ssb_react_admin']->ssb_render_banner(); // Already printed above the notices, unless in_admin_header was cleared.
 
 // Get system info. Added prefix later 7.0.0.
 $ssb_sys_info = Ssb_Logs_Info::ssb_get_sysinfo();
@@ -47,8 +44,9 @@ wp_localize_script(
 );
 ?>
 
-<!-- React Root Element -->
+<!-- React Root Element: inside the wrap so the sticky header can stay pinned while scrolling. -->
 <div id="ssb-help-root"></div>
+</div>
 
 <script>
 	/**

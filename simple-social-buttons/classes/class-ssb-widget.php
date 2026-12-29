@@ -59,13 +59,12 @@ class Ssb_Follower_Widget extends WP_Widget {
 
 		$widget_title = apply_filters( 'ssb_follow_widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance );
 
-		$show_facebook    = ! empty( $instance['show_facebook'] ) ? $instance['show_facebook'] : '';
-		$show_twitter     = ! empty( $instance['show_twitter'] ) ? $instance['show_twitter'] : '';
-		$show_google_plus = ! empty( $instance['show_google_plus'] ) ? $instance['show_google_plus'] : '';
-		$show_youtube     = ! empty( $instance['show_youtube'] ) ? $instance['show_youtube'] : '';
-		$show_pinterest   = ! empty( $instance['show_pinterest'] ) ? $instance['show_pinterest'] : '';
-		$show_instagram   = ! empty( $instance['show_instagram'] ) ? $instance['show_instagram'] : '';
-		$show_whatsapp    = ! empty( $instance['show_whatsapp'] ) ? $instance['show_whatsapp'] : '';
+		$show_facebook  = ! empty( $instance['show_facebook'] ) ? $instance['show_facebook'] : '';
+		$show_twitter   = ! empty( $instance['show_twitter'] ) ? $instance['show_twitter'] : '';
+		$show_youtube   = ! empty( $instance['show_youtube'] ) ? $instance['show_youtube'] : '';
+		$show_pinterest = ! empty( $instance['show_pinterest'] ) ? $instance['show_pinterest'] : '';
+		$show_instagram = ! empty( $instance['show_instagram'] ) ? $instance['show_instagram'] : '';
+		$show_whatsapp  = ! empty( $instance['show_whatsapp'] ) ? $instance['show_whatsapp'] : '';
 
 		$facebook_id            = ! empty( $instance['facebook_id'] ) ? $instance['facebook_id'] : '';
 		$facebook_show_counter  = ! empty( $instance['facebook_show_counter'] ) ? $instance['facebook_show_counter'] : '';
@@ -141,13 +140,12 @@ class Ssb_Follower_Widget extends WP_Widget {
 
 		$title = isset( $instance['title'] ) ? $instance['title'] : esc_html__( 'Follow Us', 'simple-social-buttons' );
 
-		$show_facebook    = ! empty( $instance['show_facebook'] ) ? $instance['show_facebook'] : '';
-		$show_twitter     = ! empty( $instance['show_twitter'] ) ? $instance['show_twitter'] : '';
-		$show_google_plus = ! empty( $instance['show_google_plus'] ) ? $instance['show_google_plus'] : '';
-		$show_youtube     = ! empty( $instance['show_youtube'] ) ? $instance['show_youtube'] : '';
-		$show_pinterest   = ! empty( $instance['show_pinterest'] ) ? $instance['show_pinterest'] : '';
-		$show_instagram   = ! empty( $instance['show_instagram'] ) ? $instance['show_instagram'] : '';
-		$show_whatsapp    = ! empty( $instance['show_whatsapp'] ) ? $instance['show_whatsapp'] : '';
+		$show_facebook  = ! empty( $instance['show_facebook'] ) ? $instance['show_facebook'] : '';
+		$show_twitter   = ! empty( $instance['show_twitter'] ) ? $instance['show_twitter'] : '';
+		$show_youtube   = ! empty( $instance['show_youtube'] ) ? $instance['show_youtube'] : '';
+		$show_pinterest = ! empty( $instance['show_pinterest'] ) ? $instance['show_pinterest'] : '';
+		$show_instagram = ! empty( $instance['show_instagram'] ) ? $instance['show_instagram'] : '';
+		$show_whatsapp  = ! empty( $instance['show_whatsapp'] ) ? $instance['show_whatsapp'] : '';
 
 		$facebook_id            = ! empty( $instance['facebook_id'] ) ? $instance['facebook_id'] : '';
 		$facebook_show_counter  = ! empty( $instance['facebook_show_counter'] ) ? $instance['facebook_show_counter'] : '';
@@ -220,13 +218,12 @@ class Ssb_Follower_Widget extends WP_Widget {
 		$instance          = array();
 		$instance['title'] = ( ! empty( $new_instance['title'] ) ) ? wp_strip_all_tags( $new_instance['title'] ) : '';
 
-		$instance['show_facebook']    = ! empty( $new_instance['show_facebook'] ) ? wp_strip_all_tags( $new_instance['show_facebook'] ) : '0';
-		$instance['show_twitter']     = ! empty( $new_instance['show_twitter'] ) ? wp_strip_all_tags( $new_instance['show_twitter'] ) : '0';
-		$instance['show_google_plus'] = ! empty( $new_instance['show_google_plus'] ) ? wp_strip_all_tags( $new_instance['show_google_plus'] ) : '0';
-		$instance['show_youtube']     = ! empty( $new_instance['show_youtube'] ) ? wp_strip_all_tags( $new_instance['show_youtube'] ) : '0';
-		$instance['show_pinterest']   = ! empty( $new_instance['show_pinterest'] ) ? wp_strip_all_tags( $new_instance['show_pinterest'] ) : '0';
-		$instance['show_instagram']   = ! empty( $new_instance['show_instagram'] ) ? wp_strip_all_tags( $new_instance['show_instagram'] ) : '0';
-		$instance['show_whatsapp']    = ! empty( $new_instance['show_whatsapp'] ) ? wp_strip_all_tags( $new_instance['show_whatsapp'] ) : '0';
+		$instance['show_facebook']  = ! empty( $new_instance['show_facebook'] ) ? wp_strip_all_tags( $new_instance['show_facebook'] ) : '0';
+		$instance['show_twitter']   = ! empty( $new_instance['show_twitter'] ) ? wp_strip_all_tags( $new_instance['show_twitter'] ) : '0';
+		$instance['show_youtube']   = ! empty( $new_instance['show_youtube'] ) ? wp_strip_all_tags( $new_instance['show_youtube'] ) : '0';
+		$instance['show_pinterest'] = ! empty( $new_instance['show_pinterest'] ) ? wp_strip_all_tags( $new_instance['show_pinterest'] ) : '0';
+		$instance['show_instagram'] = ! empty( $new_instance['show_instagram'] ) ? wp_strip_all_tags( $new_instance['show_instagram'] ) : '0';
+		$instance['show_whatsapp']  = ! empty( $new_instance['show_whatsapp'] ) ? wp_strip_all_tags( $new_instance['show_whatsapp'] ) : '0';
 
 		$instance['facebook_id']            = isset( $new_instance['facebook_id'] ) ? sanitize_text_field( wp_unslash( $new_instance['facebook_id'] ) ) : '';
 		$instance['facebook_app_id']        = isset( $new_instance['facebook_app_id'] ) ? sanitize_text_field( wp_unslash( $new_instance['facebook_app_id'] ) ) : '';

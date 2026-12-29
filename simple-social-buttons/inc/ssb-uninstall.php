@@ -20,6 +20,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) && ! defined( 'SSB_DOING_UNINSTALL' ) ) 
 	exit;
 }
 
+// Analytify MCP notice dismissal. User meta is shared by every site, so delete it once,
+// before the "Remove data on uninstall" check: that setting is read from the main site only.
+delete_metadata( 'user', 0, 'ssb_mcp_notice_dismissed', '', true );
+
 $ssb_advance_setting = get_option( 'ssb_advanced' );
 
 if ( isset( $ssb_advance_setting['ssb_uninstall_data'] ) && '1' !== $ssb_advance_setting['ssb_uninstall_data'] ) { // phpcs:ignore

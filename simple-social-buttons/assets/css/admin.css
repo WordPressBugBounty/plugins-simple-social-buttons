@@ -2545,7 +2545,7 @@ html[dir="rtl"] .simplesocial-inline-form-section label {
 }
 
 .ssb-ctt-wrapper.twitter-side-line a {
-	z-index: 99999;
+	z-index: 1;
 	position: relative;
 }
 
@@ -2839,7 +2839,7 @@ html[dir="rtl"] .simplesocial-inline-form-section label {
 }
 
 .ssb-react-select-container-open {
-	z-index: 9999;
+	z-index: 998; /* Above the other fields, below the sticky Save bar (999) and the header (1000). */
 }
 
 .ssb-react-select-container-closed {
@@ -3109,8 +3109,68 @@ html[dir="rtl"] .simplesocial-inline-form-section label {
 	position: sticky;
 	top: 32px;
 	left: 0;
-	z-index: 10;
+	/* Above the settings form's sticky submit row (z-index 999) so "Save Changes" never covers the header. */
+	z-index: 1000;
 	margin-bottom: 30px;
+}
+
+/* Settings screen: the header is printed before #wpbody, above the notices of other plugins (in_admin_header). */
+#wpcontent > .ssb-top-notification-bar {
+	margin: 0 0 10px; /* The settings below add 20px. */
+	margin-inline-start: -20px;
+}
+
+#wpcontent > .ssb-top-notification-bar ~ #wpbody .ssb-admin-page {
+	margin-top: 0;
+}
+
+/* Analytify MCP notice of another WPBrigade plugin: in line with the header and the settings. */
+#wpcontent > .ssb-top-notification-bar ~ [class*="-mcp-notice-global"] {
+	box-sizing: border-box;
+	margin: 24px auto 10px;
+	max-width: 1222px; /* The 1200px of the settings, and the side paddings. */
+	padding: 0;
+	padding-inline: 2px 20px;
+}
+
+/* Help and Import / Export: the same notice, printed among the admin notices. */
+#wpcontent > .ssb-top-notification-bar ~ #wpbody #wpbody-content > [class*="-mcp-notice-global"] {
+	box-sizing: border-box;
+	margin: 14px auto 10px;
+	max-width: 1222px;
+	padding-inline: 2px 20px;
+}
+
+@media (max-width: 782px) {
+
+	#wpcontent > .ssb-top-notification-bar ~ #wpbody #wpbody-content > [class*="-mcp-notice-global"] {
+		padding-inline: 0 12px;
+	}
+
+	#wpcontent > .ssb-top-notification-bar {
+		margin-inline-start: -10px;
+		top: 46px;
+	}
+
+	#wpcontent > .ssb-top-notification-bar ~ [class*="-mcp-notice-global"] {
+		padding-inline: 0 12px;
+	}
+}
+
+/* Up to 600px the admin bar scrolls away with the page: clear it above the header, not in #wpbody. */
+@media (max-width: 600px) {
+
+	#wpcontent:has(> .ssb-top-notification-bar) {
+		padding-top: 46px;
+	}
+
+	#wpcontent > .ssb-top-notification-bar {
+		top: 0;
+	}
+
+	#wpcontent > .ssb-top-notification-bar ~ #wpbody {
+		padding-top: 0;
+	}
 }
 
 .ssb-notifications-logo > a {
@@ -3183,5 +3243,66 @@ html[dir="rtl"] .simplesocial-inline-form-section label {
 
 	.ssb-top-bar {
 		top: 46px;
+	}
+
+	/* The WordPress admin bar is 46px tall at this width, not 32px. */
+	.ssb-top-notification-bar {
+		top: 46px;
+		padding-block: 10px;
+	}
+
+	/* Compact header: it stays pinned, so it must leave room for the settings. */
+	.ssb-notifications-logo > a {
+		display: block;
+		width: 150px;
+	}
+
+	.ssb-notification-container {
+		gap: 8px;
+	}
+
+	.ssb-notifications-actions {
+		gap: 8px;
+	}
+
+	.ssb-notifications-actions > a {
+		padding: 7px 14px;
+		font-size: 14px;
+		line-height: 18px;
+		gap: 6px;
+	}
+
+	/* Menu open: with overflow-x hidden the wrapper becomes the scroll container of the pinned header,
+	   which then drops 46px over the content. */
+	#wpwrap.wp-responsive-open:has(.ssb-top-notification-bar) {
+		overflow-x: clip;
+	}
+}
+
+/* Tablet with the menu open: WordPress pushes the page off the screen. Make it narrower instead, so nothing is cut off. */
+@media (min-width: 601px) and (max-width: 782px) {
+
+	.auto-fold .wp-responsive-open #wpcontent:has(.ssb-top-notification-bar) {
+		right: auto;
+		margin-inline-start: 190px;
+	}
+}
+
+@media (max-width: 480px) {
+
+	.ssb-notifications-logo > a {
+		width: 115px;
+	}
+
+	.ssb-notifications-actions > a svg {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+
+	/* The admin bar scrolls away on small screens, so the pinned header sticks to the very top. */
+	.ssb-top-notification-bar {
+		top: 0;
 	}
 }

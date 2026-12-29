@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:16+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/blocks.editor.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,9 @@
             },
             "Click to post": [
                 "Clic para publicar"
+            ],
+            "Enter your content ...": [
+                "Introduce tu contenido ..."
             ],
             "Theme": [
                 "Tema"
@@ -52,8 +55,14 @@
             "\n Twitter username from SSB Settings Advanced tab will be appended to the end of the Tweet with the text \u201cvia @username\u201d.": [
                 "El nombre de usuario de Twitter de la pesta\u00f1a Avanzadas de la configuraci\u00f3n de SSB se a\u00f1adir\u00e1 al final del Tweet con el texto \u201cvia @username\u201d."
             ],
-            "Enter your content ...": [
-                "Introduce tu contenido ..."
+            "Align Left": [
+                "Alinear a la Izquierda"
+            ],
+            "Align Center": [
+                "Alinear al Centro"
+            ],
+            "Align Right": [
+                "Alinear a la Derecha"
             ],
             "Configuration": [
                 "Configuraci\u00f3n"
@@ -69,15 +78,6 @@
             ],
             "Order": [
                 "Orden"
-            ],
-            "Align Left": [
-                "Alinear a la Izquierda"
-            ],
-            "Align Center": [
-                "Alinear al Centro"
-            ],
-            "Align Right": [
-                "Alinear a la Derecha"
             ]
         }
     }

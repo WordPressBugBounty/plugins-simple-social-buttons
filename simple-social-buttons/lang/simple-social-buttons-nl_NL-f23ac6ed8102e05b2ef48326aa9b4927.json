@@ -1,6 +1,6 @@
 {
-    "translation-revision-date": "2026-09-24 10:21+0000",
-    "generator": "WP-CLI\/2.11.0",
+    "translation-revision-date": "2026-12-29 13:46+0000",
+    "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/blocks.editor.js",
     "domain": "messages",
     "locale_data": {
@@ -12,6 +12,9 @@
             },
             "Click to post": [
                 "Klik om te plaatsen"
+            ],
+            "Enter your content ...": [
+                "Voer uw inhoud in ..."
             ],
             "Theme": [
                 "Thema"
@@ -52,8 +55,14 @@
             "\n Twitter username from SSB Settings Advanced tab will be appended to the end of the Tweet with the text \u201cvia @username\u201d.": [
                 "Twitter-gebruikersnaam van het SSB-instellingen Geavanceerd tabblad zal worden toegevoegd aan het einde van de Tweet met de tekst \u201cvia @gebruikersnaam\u201d."
             ],
-            "Enter your content ...": [
-                "Voer uw inhoud in ..."
+            "Align Left": [
+                "Links Uitlijnen"
+            ],
+            "Align Center": [
+                "Centraal Uitlijnen"
+            ],
+            "Align Right": [
+                "Rechts Uitlijnen"
             ],
             "Configuration": [
                 "Configuratie"
@@ -69,15 +78,6 @@
             ],
             "Order": [
                 "Volgorde"
-            ],
-            "Align Left": [
-                "Links Uitlijnen"
-            ],
-            "Align Center": [
-                "Centraal Uitlijnen"
-            ],
-            "Align Right": [
-                "Rechts Uitlijnen"
             ]
         }
     }
